@@ -1,0 +1,896 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ML Theory — Part 1 Cheatsheet</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #0f0e0c;
+  --ink2: #3d3b35;
+  --ink3: #7a7870;
+  --paper: #faf9f6;
+  --card: #ffffff;
+  --rule: #e8e5de;
+  --accent: #1a4fcf;
+  --accent-bg: #eef2ff;
+  --green: #0e6b3e;
+  --green-bg: #edfaf3;
+  --amber: #92520a;
+  --amber-bg: #fff8ed;
+  --red: #9b1c1c;
+  --red-bg: #fff1f1;
+  --purple: #5b21b6;
+  --purple-bg: #f3f0ff;
+  --mono: 'JetBrains Mono', monospace;
+  --sans: 'Inter', sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 14px;
+  line-height: 1.6;
+  padding: 40px 24px 80px;
+}
+
+.page {
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+/* HEADER */
+.header {
+  border-bottom: 2px solid var(--ink);
+  padding-bottom: 20px;
+  margin-bottom: 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.header-left h1 {
+  font-size: 28px;
+  font-weight: 600;
+  letter-spacing: -0.5px;
+  line-height: 1.1;
+}
+
+.header-left p {
+  font-size: 13px;
+  color: var(--ink3);
+  margin-top: 4px;
+}
+
+.header-right {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.chapter-pill {
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 500;
+  padding: 4px 10px;
+  border-radius: 20px;
+  border: 1px solid;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.15s;
+}
+
+.cp-blue { background: var(--accent-bg); color: var(--accent); border-color: #c7d7f8; }
+.cp-green { background: var(--green-bg); color: var(--green); border-color: #b6e8d0; }
+.cp-amber { background: var(--amber-bg); color: var(--amber); border-color: #f0d9b0; }
+.cp-purple { background: var(--purple-bg); color: var(--purple); border-color: #d4c8f8; }
+.cp-red { background: var(--red-bg); color: var(--red); border-color: #f8c8c8; }
+
+/* SECTIONS */
+.section {
+  margin-bottom: 48px;
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.section-num {
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--ink3);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  min-width: 32px;
+}
+
+.section-title {
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.2px;
+}
+
+.section-rule {
+  flex: 1;
+  height: 1px;
+  background: var(--rule);
+}
+
+/* CARDS */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 12px;
+}
+
+.card-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+@media (max-width: 600px) {
+  .card-grid-2 { grid-template-columns: 1fr; }
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  padding: 16px 18px;
+  border-top: 3px solid var(--rule);
+}
+
+.card.blue { border-top-color: var(--accent); }
+.card.green { border-top-color: var(--green); }
+.card.amber { border-top-color: var(--amber); }
+.card.purple { border-top-color: var(--purple); }
+.card.red { border-top-color: var(--red); }
+
+.card-label {
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  color: var(--ink3);
+  margin-bottom: 6px;
+}
+
+.card-title {
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: var(--ink);
+}
+
+.card-body {
+  font-size: 12.5px;
+  color: var(--ink2);
+  line-height: 1.65;
+}
+
+/* FORMULA BLOCKS */
+.formula-block {
+  background: #f5f4f0;
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  padding: 14px 16px;
+  margin: 10px 0;
+  font-family: var(--mono);
+  font-size: 12px;
+  line-height: 1.8;
+  overflow-x: auto;
+}
+
+.formula-block .comment {
+  color: var(--ink3);
+  font-size: 11px;
+}
+
+.formula-block .highlight {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.formula-block .green { color: var(--green); font-weight: 600; }
+.formula-block .amber { color: var(--amber); font-weight: 600; }
+
+/* FULL-WIDTH CARD */
+.card-full {
+  background: var(--card);
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  padding: 20px 22px;
+  margin-bottom: 12px;
+}
+
+/* INSIGHT BOX */
+.insight {
+  background: var(--accent-bg);
+  border-left: 3px solid var(--accent);
+  border-radius: 0 8px 8px 0;
+  padding: 12px 16px;
+  margin: 12px 0;
+  font-size: 12.5px;
+  color: var(--accent);
+  line-height: 1.6;
+}
+
+.insight-green {
+  background: var(--green-bg);
+  border-left-color: var(--green);
+  color: var(--green);
+}
+
+.insight-amber {
+  background: var(--amber-bg);
+  border-left-color: var(--amber);
+  color: var(--amber);
+}
+
+.insight-purple {
+  background: var(--purple-bg);
+  border-left-color: var(--purple);
+  color: var(--purple);
+}
+
+/* COMPARISON TABLE */
+.compare-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12.5px;
+  margin-top: 8px;
+}
+
+.compare-table th {
+  background: #f5f4f0;
+  font-weight: 600;
+  font-family: var(--mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  padding: 8px 14px;
+  text-align: left;
+  border-bottom: 1px solid var(--rule);
+  color: var(--ink3);
+}
+
+.compare-table td {
+  padding: 9px 14px;
+  border-bottom: 1px solid var(--rule);
+  vertical-align: top;
+  color: var(--ink2);
+  line-height: 1.55;
+}
+
+.compare-table tr:last-child td { border-bottom: none; }
+.compare-table tr:hover td { background: #fafaf8; }
+
+/* CONFUSION MATRIX */
+.matrix-wrap {
+  display: flex;
+  gap: 24px;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
+
+.matrix-table {
+  border-collapse: collapse;
+  font-size: 12px;
+  font-family: var(--mono);
+}
+
+.matrix-table td, .matrix-table th {
+  padding: 10px 16px;
+  border: 1px solid var(--rule);
+  text-align: center;
+}
+
+.matrix-table .tp { background: #edfaf3; color: var(--green); font-weight: 600; }
+.matrix-table .tn { background: #edfaf3; color: var(--green); font-weight: 600; }
+.matrix-table .fp { background: var(--amber-bg); color: var(--amber); font-weight: 600; }
+.matrix-table .fn { background: var(--red-bg); color: var(--red); font-weight: 600; }
+.matrix-table .header-cell { background: #f5f4f0; font-weight: 600; font-size: 11px; color: var(--ink3); }
+
+.matrix-legend {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.legend-item {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  font-size: 12px;
+}
+
+.legend-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  flex-shrink: 0;
+  margin-top: 3px;
+}
+
+/* KEY INSIGHT ROW */
+.key-row {
+  display: flex;
+  gap: 10px;
+  margin-top: 10px;
+  flex-wrap: wrap;
+}
+
+.key-chip {
+  font-family: var(--mono);
+  font-size: 11px;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-weight: 500;
+}
+
+.kc-blue { background: var(--accent-bg); color: var(--accent); }
+.kc-green { background: var(--green-bg); color: var(--green); }
+.kc-amber { background: var(--amber-bg); color: var(--amber); }
+.kc-red { background: var(--red-bg); color: var(--red); }
+.kc-purple { background: var(--purple-bg); color: var(--purple); }
+
+/* DERIVATION STEPS */
+.steps {
+  counter-reset: step;
+  margin-top: 10px;
+}
+
+.step {
+  display: flex;
+  gap: 12px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--rule);
+  align-items: flex-start;
+}
+
+.step:last-child { border-bottom: none; }
+
+.step-num {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: white;
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.step-content {
+  font-size: 12.5px;
+  color: var(--ink2);
+  line-height: 1.6;
+  flex: 1;
+}
+
+.step-content code {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  background: #f5f4f0;
+  padding: 1px 5px;
+  border-radius: 3px;
+  color: var(--ink);
+}
+
+/* PMR TAG */
+.pmr-tag {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: 9px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  padding: 2px 7px;
+  border-radius: 4px;
+  margin-left: 6px;
+  vertical-align: middle;
+}
+
+.tag-pmr { background: var(--accent-bg); color: var(--accent); }
+.tag-anlp { background: var(--green-bg); color: var(--green); }
+.tag-both { background: var(--purple-bg); color: var(--purple); }
+
+/* FOOTER */
+.footer {
+  margin-top: 60px;
+  padding-top: 20px;
+  border-top: 1px solid var(--rule);
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--ink3);
+  display: flex;
+  justify-content: space-between;
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="header-left">
+      <h1>ML Theory — Part 1</h1>
+      <p>Core ML Theory · Pre-study cheatsheet for Edinburgh MSc AI</p>
+    </div>
+    <div class="header-right">
+      <span class="chapter-pill cp-blue">§1 MLE / MAP</span>
+      <span class="chapter-pill cp-green">§2 Loss Functions</span>
+      <span class="chapter-pill cp-amber">§3 Regularisation</span>
+      <span class="chapter-pill cp-purple">§4 Bias-Variance</span>
+      <span class="chapter-pill cp-red">§5 Evaluation</span>
+    </div>
+  </div>
+
+  <!-- §1 MLE AND MAP -->
+  <div class="section" id="s1">
+    <div class="section-header">
+      <span class="section-num">§1</span>
+      <span class="section-title">Maximum Likelihood & MAP Estimation</span>
+      <div class="section-rule"></div>
+      <span class="pmr-tag tag-pmr">PMR Wk 6</span>
+    </div>
+
+    <div class="card-grid">
+      <div class="card blue">
+        <div class="card-label">MLE — Maximum Likelihood Estimation</div>
+        <div class="card-body">Find the parameters θ that make the observed data most probable.
+        <div class="formula-block">
+θ_MLE = <span class="highlight">argmax</span> log p(data | θ)
+      = <span class="highlight">argmax</span> Σ log p(xᵢ | θ)
+<span class="comment">-- log turns product → sum (avoids underflow)</span>
+<span class="comment">-- constant σ terms drop out during argmax</span>
+        </div>
+        <div class="insight">MSE loss = MLE under Gaussian noise assumption.<br>BCE loss = MLE under Bernoulli assumption.</div>
+        </div>
+      </div>
+
+      <div class="card green">
+        <div class="card-label">MAP — Maximum A Posteriori</div>
+        <div class="card-body">Like MLE but with a prior belief about θ. Bayes theorem connects them:
+        <div class="formula-block">
+θ_MAP = <span class="green">argmax</span> log p(θ | data)
+      = <span class="green">argmax</span> [log p(data|θ) + log p(θ)]
+<span class="comment">              ↑ likelihood      ↑ prior</span>
+        </div>
+        <div class="insight insight-green">L2 regularisation = MAP with Gaussian prior on weights.<br>L1 regularisation = MAP with Laplace prior on weights.</div>
+        </div>
+      </div>
+
+      <div class="card amber">
+        <div class="card-label">Why log-likelihood?</div>
+        <div class="card-body">
+          Two reasons:
+          <br><br>
+          <strong>Numerical:</strong> multiplying 1000 tiny probabilities like 0.001 × 0.0003... causes underflow — rounds to zero in floating point. Log turns multiplication into addition.
+          <br><br>
+          <strong>Mathematical:</strong> log is monotone increasing so argmax of log p = argmax of p. Same solution, easier derivatives.
+          <div class="key-row">
+            <span class="key-chip kc-blue">log(a·b) = log(a) + log(b)</span>
+            <span class="key-chip kc-amber">monotone → same argmax</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card purple">
+        <div class="card-label">The Full Pattern</div>
+        <div class="card-body">Every standard loss function is secretly MLE under some distribution:
+        <div class="formula-block">
+Gaussian noise  →  minimise <span class="highlight">MSE</span>
+Bernoulli noise →  minimise <span class="highlight">BCE</span>
+Categorical     →  minimise <span class="highlight">Cross-entropy</span>
+Laplace prior   →  minimise <span class="highlight">L1</span> (MAP)
+Gaussian prior  →  minimise <span class="highlight">L2</span> (MAP)
+        </div>
+        <div class="insight insight-purple">PMR derives all of this from first principles. You've already understood the whole framework.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- §2 LOSS FUNCTIONS -->
+  <div class="section" id="s2">
+    <div class="section-header">
+      <span class="section-num">§2</span>
+      <span class="section-title">Loss Functions</span>
+      <div class="section-rule"></div>
+      <span class="pmr-tag tag-both">PMR + ANLP</span>
+    </div>
+
+    <div class="card-grid-2">
+      <div class="card blue">
+        <div class="card-label">MSE — Mean Squared Error</div>
+        <div class="card-body">
+        <div class="formula-block">
+L = (1/n) Σ (yᵢ - ŷᵢ)²
+
+<span class="comment">-- Derived from: MLE under Gaussian noise</span>
+<span class="comment">-- assume y = Wx + ε,  ε ~ N(0,σ²)</span>
+<span class="comment">-- maximise log p(y|x,W) → minimise MSE</span>
+
+∂L/∂W = (2/n) Σ (ŷᵢ - yᵢ) · xᵢ
+        </div>
+        <strong>Use when:</strong> continuous outputs, regression tasks, Gaussian noise assumption is reasonable.
+        <div class="key-row">
+          <span class="key-chip kc-blue">regression</span>
+          <span class="key-chip kc-blue">continuous output</span>
+        </div>
+        </div>
+      </div>
+
+      <div class="card green">
+        <div class="card-label">BCE — Binary Cross-Entropy</div>
+        <div class="card-body">
+        <div class="formula-block">
+L = -(1/n) Σ [yᵢ log(ŷᵢ) + (1-yᵢ) log(1-ŷᵢ)]
+
+<span class="comment">-- Derived from: MLE under Bernoulli distribution</span>
+<span class="comment">-- P(y|ŷ) = ŷʸ(1-ŷ)^(1-y)</span>
+<span class="comment">-- take -log likelihood → BCE</span>
+
+∂L/∂W = (1/n) Σ (ŷᵢ - yᵢ) · xᵢ
+<span class="comment">-- same form as MSE gradient! (sigmoid cancels)</span>
+        </div>
+        <strong>Use when:</strong> binary classification (0 or 1 outputs).
+        <div class="key-row">
+          <span class="key-chip kc-green">binary classification</span>
+          <span class="key-chip kc-green">sigmoid output</span>
+        </div>
+        </div>
+      </div>
+
+      <div class="card amber">
+        <div class="card-label">Cross-Entropy (Multiclass)</div>
+        <div class="card-body">
+        <div class="formula-block">
+L = -(1/n) Σᵢ Σₖ yᵢₖ log(ŷᵢₖ)
+
+<span class="comment">-- Derived from: MLE under Categorical distribution</span>
+<span class="comment">-- yᵢₖ = 1 if sample i belongs to class k</span>
+<span class="comment">-- ŷᵢₖ = softmax output for class k</span>
+
+∂L/∂z = ŷ - y   <span class="comment">(softmax+CE gradient)</span>
+        </div>
+        <strong>Use when:</strong> multiclass classification, language models (next token prediction).
+        <div class="key-row">
+          <span class="key-chip kc-amber">multiclass</span>
+          <span class="key-chip kc-amber">softmax output</span>
+          <span class="key-chip kc-amber">LLMs</span>
+        </div>
+        </div>
+      </div>
+
+      <div class="card purple">
+        <div class="card-label">The Sigmoid + BCE Cancellation</div>
+        <div class="card-body">Why logistic regression and linear regression have the same gradient:
+        <div class="formula-block">
+∂L/∂ŷ = (ŷ - y) / [ŷ(1-ŷ)]   <span class="comment">(BCE grad)</span>
+∂ŷ/∂z = ŷ(1-ŷ)               <span class="comment">(sigmoid grad)</span>
+
+∂L/∂z = ∂L/∂ŷ · ∂ŷ/∂z
+       = (ŷ-y)/[ŷ(1-ŷ)] · ŷ(1-ŷ)
+       = <span class="highlight">ŷ - y</span>  ← denominator cancels!
+        </div>
+        <div class="insight insight-purple">This is not a coincidence — sigmoid and BCE are a conjugate pair. All exponential family distributions have this clean gradient structure under MLE.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- §3 REGULARISATION -->
+  <div class="section" id="s3">
+    <div class="section-header">
+      <span class="section-num">§3</span>
+      <span class="section-title">Regularisation — L1 and L2</span>
+      <div class="section-rule"></div>
+      <span class="pmr-tag tag-pmr">PMR — MAP connection</span>
+    </div>
+
+    <div class="card-full">
+      <div class="compare-table-wrap">
+        <table class="compare-table">
+          <thead>
+            <tr>
+              <th style="width:120px">Property</th>
+              <th>L2 (Ridge / Weight Decay)</th>
+              <th>L1 (Lasso)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Penalty term</strong></td>
+              <td><code style="font-family:var(--mono);font-size:11px;background:#f5f4f0;padding:2px 5px;border-radius:3px">λ/2 · Σ wⱼ²</code></td>
+              <td><code style="font-family:var(--mono);font-size:11px;background:#f5f4f0;padding:2px 5px;border-radius:3px">λ · Σ |wⱼ|</code></td>
+            </tr>
+            <tr>
+              <td><strong>Gradient</strong></td>
+              <td><code style="font-family:var(--mono);font-size:11px;background:#f5f4f0;padding:2px 5px;border-radius:3px">+ λwⱼ</code> — proportional to weight size</td>
+              <td><code style="font-family:var(--mono);font-size:11px;background:#f5f4f0;padding:2px 5px;border-radius:3px">+ λ·sign(wⱼ)</code> — constant force ±λ</td>
+            </tr>
+            <tr>
+              <td><strong>Effect on weights</strong></td>
+              <td>Shrinks weights toward zero proportionally. Large weights shrink fast, small weights shrink slowly. Never exactly zero.</td>
+              <td>Constant push toward zero regardless of size. Drives small weights to exactly zero — performs feature selection.</td>
+            </tr>
+            <tr>
+              <td><strong>Sparsity</strong></td>
+              <td>No — weights get small but not zero</td>
+              <td>Yes — many weights become exactly zero</td>
+            </tr>
+            <tr>
+              <td><strong>Bayesian prior</strong></td>
+              <td>Gaussian prior N(0, 1/λ) on weights</td>
+              <td>Laplace prior on weights</td>
+            </tr>
+            <tr>
+              <td><strong>PyTorch name</strong></td>
+              <td><code style="font-family:var(--mono);font-size:11px;background:#f5f4f0;padding:2px 5px;border-radius:3px">weight_decay</code> in optimizer</td>
+              <td>Manual — add L1 term to loss</td>
+            </tr>
+            <tr>
+              <td><strong>Update rule</strong></td>
+              <td><code style="font-family:var(--mono);font-size:11px;background:#f5f4f0;padding:2px 5px;border-radius:3px">w ← (1 - αλ)w - α·∂L/∂w</code></td>
+              <td><code style="font-family:var(--mono);font-size:11px;background:#f5f4f0;padding:2px 5px;border-radius:3px">w ← w - α·∂L/∂w - αλ·sign(w)</code></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="insight" style="margin-top:14px">MAP connection: adding a regularisation term to MLE = placing a prior on weights. L2 = Gaussian prior, L1 = Laplace prior. When PMR teaches MAP, this is what it means in practice.</div>
+    </div>
+  </div>
+
+  <!-- §4 BIAS-VARIANCE -->
+  <div class="section" id="s4">
+    <div class="section-header">
+      <span class="section-num">§4</span>
+      <span class="section-title">Bias-Variance Tradeoff</span>
+      <div class="section-rule"></div>
+      <span class="pmr-tag tag-anlp">ANLP evaluation</span>
+    </div>
+
+    <div class="card-grid">
+      <div class="card blue">
+        <div class="card-label">The Decomposition</div>
+        <div class="card-body">
+        <div class="formula-block">
+E[(y - ŷ)²] = Bias² + Variance + Noise
+
+Bias²    = error from wrong assumptions
+           (underfitting — model too simple)
+
+Variance = sensitivity to training data
+           (overfitting — model too complex)
+
+Noise    = irreducible error in the data
+        </div>
+        </div>
+      </div>
+
+      <div class="card green">
+        <div class="card-label">High Bias (Underfitting)</div>
+        <div class="card-body">
+          Model is too simple to capture the pattern.
+          <br><br>
+          <strong>Signs:</strong> high train error AND high val error. Both are bad.
+          <br><br>
+          <strong>Fix:</strong> bigger model, more features, less regularisation, train longer.
+          <div class="key-row">
+            <span class="key-chip kc-green">train error ↑</span>
+            <span class="key-chip kc-green">val error ↑</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card red">
+        <div class="card-label">High Variance (Overfitting)</div>
+        <div class="card-body">
+          Model memorises training data, doesn't generalise.
+          <br><br>
+          <strong>Signs:</strong> low train error BUT high val error. Gap between them.
+          <br><br>
+          <strong>Fix:</strong> more data, regularisation (L1/L2), dropout, simpler model, early stopping.
+          <div class="key-row">
+            <span class="key-chip kc-green">train error ↓</span>
+            <span class="key-chip kc-red">val error ↑</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card amber">
+        <div class="card-label">Train / Val / Test Splits</div>
+        <div class="card-body">
+          <strong>Train (60-80%):</strong> model sees this, learns from it.<br><br>
+          <strong>Validation (10-20%):</strong> tune hyperparameters. Never train on this — otherwise you overfit to the val set.<br><br>
+          <strong>Test (10-20%):</strong> final evaluation, touch once only. Reporting test accuracy after trying 50 models is cheating — your "test" is now a validation set.
+          <div class="insight insight-amber">Why three splits? Because hyperparameter tuning IS a form of fitting — you need held-out data that was never used for any decision.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- §5 EVALUATION METRICS -->
+  <div class="section" id="s5">
+    <div class="section-header">
+      <span class="section-num">§5</span>
+      <span class="section-title">Precision, Recall & F1</span>
+      <div class="section-rule"></div>
+      <span class="pmr-tag tag-anlp">ANLP evaluation</span>
+    </div>
+
+    <div class="card-full">
+      <div class="matrix-wrap">
+        <div>
+          <div class="card-label" style="margin-bottom:10px">Confusion Matrix</div>
+          <table class="matrix-table">
+            <tr>
+              <td class="header-cell"></td>
+              <td class="header-cell">Actual Positive</td>
+              <td class="header-cell">Actual Negative</td>
+            </tr>
+            <tr>
+              <td class="header-cell">Predicted Positive</td>
+              <td class="tp">TP ✓</td>
+              <td class="fp">FP ✗</td>
+            </tr>
+            <tr>
+              <td class="header-cell">Predicted Negative</td>
+              <td class="fn">FN ✗</td>
+              <td class="tn">TN ✓</td>
+            </tr>
+          </table>
+        </div>
+
+        <div class="matrix-legend">
+          <div class="legend-item">
+            <div class="legend-dot" style="background:#0e6b3e"></div>
+            <div><strong>TP</strong> — said positive, was positive ✓</div>
+          </div>
+          <div class="legend-item">
+            <div class="legend-dot" style="background:#0e6b3e"></div>
+            <div><strong>TN</strong> — said negative, was negative ✓</div>
+          </div>
+          <div class="legend-item">
+            <div class="legend-dot" style="background:#92520a"></div>
+            <div><strong>FP</strong> — said positive, was negative ✗ (false alarm)</div>
+          </div>
+          <div class="legend-item">
+            <div class="legend-dot" style="background:#9b1c1c"></div>
+            <div><strong>FN</strong> — said negative, was positive ✗ (missed it)</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card-grid">
+      <div class="card blue">
+        <div class="card-label">Precision</div>
+        <div class="card-body">
+        <div class="formula-block">
+Precision = TP / (TP + FP)
+
+"Of everything I called positive,
+ how many actually were?"
+        </div>
+        <strong>Optimise when:</strong> false positives are costly. Spam filter — don't want to block real emails. Fraud detection — don't want to block real transactions.
+        </div>
+      </div>
+
+      <div class="card green">
+        <div class="card-label">Recall (Sensitivity)</div>
+        <div class="card-body">
+        <div class="formula-block">
+Recall = TP / (TP + FN)
+
+"Of all the actual positives,
+ how many did I find?"
+        </div>
+        <strong>Optimise when:</strong> false negatives are costly. Cancer detection — don't want to miss a real case. Security — don't want to miss a real threat.
+        </div>
+      </div>
+
+      <div class="card purple">
+        <div class="card-label">F1 Score</div>
+        <div class="card-body">
+        <div class="formula-block">
+F1 = 2 · (Precision · Recall)
+         (Precision + Recall)
+
+<span class="comment">-- harmonic mean, not arithmetic mean</span>
+<span class="comment">-- arithmetic mean: (0.99 + 0.01)/2 = 0.5</span>
+<span class="comment">-- harmonic mean:  2·0.99·0.01/1.00 ≈ 0.02</span>
+<span class="comment">-- punishes extreme imbalance harshly</span>
+        </div>
+        <div class="insight insight-purple">Why harmonic mean? A model predicting everything as positive gets Recall=1.0, Precision≈0. Arithmetic mean gives 0.5 — deceptively high. Harmonic mean gives ≈0 — correctly terrible.</div>
+        </div>
+      </div>
+
+      <div class="card amber">
+        <div class="card-label">Accuracy — when NOT to use it</div>
+        <div class="card-body">
+        <div class="formula-block">
+Accuracy = (TP + TN) / (TP + TN + FP + FN)
+        </div>
+        If 99% of emails are legitimate, a model that calls everything "not spam" achieves <strong>99% accuracy</strong> while being completely useless.
+        <br><br>
+        Use precision/recall/F1 whenever class imbalance exists — which is almost always in real problems.
+        <div class="key-row">
+          <span class="key-chip kc-amber">imbalanced → use F1</span>
+          <span class="key-chip kc-amber">balanced → accuracy ok</span>
+        </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- §6 LOGISTIC REGRESSION FULL DERIVATION -->
+  <div class="section" id="s6">
+    <div class="section-header">
+      <span class="section-num">§6</span>
+      <span class="section-title">Logistic Regression — Full Derivation</span>
+      <div class="section-rule"></div>
+      <span class="pmr-tag tag-anlp">ANLP Wk 3</span>
+    </div>
+
+    <div class="card-full">
+      <div class="card-label" style="margin-bottom:12px">Chain rule through sigmoid + BCE — step by step</div>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-content">Forward pass: <code>z = Wx + b</code> → <code>ŷ = σ(z) = 1/(1+e⁻ᶻ)</code> → <code>L = BCE(ŷ, y)</code></div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-content">BCE gradient: <code>∂L/∂ŷ = (ŷ - y) / [ŷ(1-ŷ)]</code></div>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div class="step-content">Sigmoid gradient: <code>∂ŷ/∂z = ŷ(1-ŷ)</code> — this is the famous sigmoid derivative identity</div>
+        </div>
+        <div class="step">
+          <div class="step-num">4</div>
+          <div class="step-content">Chain rule: <code>∂L/∂z = ∂L/∂ŷ · ∂ŷ/∂z = (ŷ-y)/[ŷ(1-ŷ)] · ŷ(1-ŷ) = ŷ - y</code> ← denominator cancels</div>
+        </div>
+        <div class="step">
+          <div class="step-num">5</div>
+          <div class="step-content">Weight gradient: <code>∂z/∂W = x</code>, so <code>∂L/∂W = (ŷ - y) · xᵀ</code></div>
+        </div>
+        <div class="step">
+          <div class="step-num">6</div>
+          <div class="step-content">Bias gradient: <code>∂L/∂b = ŷ - y</code></div>
+        </div>
+      </div>
+      <div class="insight" style="margin-top:14px">The gradient (ŷ - y) appears in linear regression, logistic regression, and softmax regression. It's the universal form for MLE under exponential family distributions. PMR will explain exactly why.</div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <span>ML Theory Part 1 · Edinburgh MSc AI pre-study</span>
+    <span>Part 2: Deep Learning architectures →</span>
+  </div>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,500 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Career × Courses — Masterplan</title>
+<link rel="stylesheet" href="shared.css">
+<style>
+/* Page-specific overrides */
+
+/* JOB TABS */
+.job-tabs{display:flex;gap:0;background:var(--surface);border-bottom:1px solid var(--border);overflow-x:auto;padding:0 20px}
+.job-tab{padding:12px 16px;font-size:12px;font-weight:500;cursor:pointer;border-bottom:2px solid transparent;color:var(--text2);white-space:nowrap;transition:all .15s;display:flex;align-items:center;gap:6px}
+.job-tab:hover{color:var(--text)}
+.job-tab.on{border-bottom-color:var(--text);color:var(--text)}
+.job-tab .emoji{font-size:14px}
+
+/* BODY LAYOUT */
+.body{display:grid;grid-template-columns:1fr 1fr;gap:0;min-height:0}
+@media(max-width:700px){.body{grid-template-columns:1fr}}
+.left{padding:20px;border-right:1px solid var(--border);overflow-y:auto}
+.right{padding:20px;overflow-y:auto;background:var(--surface2)}
+
+/* JOB OVERVIEW */
+.job-hero{margin-bottom:20px}
+.job-title-row{display:flex;align-items:flex-start;gap:10px;margin-bottom:8px}
+.job-emoji{font-size:28px;line-height:1}
+.job-name{font-size:20px;font-weight:600;color:var(--text);line-height:1.2}
+.job-tagline{font-size:13px;color:var(--text2);margin-top:2px}
+.salary-row{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.sal-card{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:8px 12px;flex:1;min-width:100px}
+.sal-label{font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:.05em;font-family:'DM Mono',monospace;margin-bottom:2px}
+.sal-val{font-size:15px;font-weight:600;color:var(--text)}
+.sal-sub{font-size:10px;color:var(--text3)}
+
+/* SECTION */
+.sec{margin-bottom:18px}
+.sec-title{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.07em;color:var(--text3);margin-bottom:8px;font-family:'DM Mono',monospace}
+
+/* REALITY CHECK */
+.reality{background:var(--slbg);border:1px solid var(--slborder);border-radius:8px;padding:12px 14px;font-size:12px;color:var(--sl);line-height:1.6;margin-bottom:16px}
+.reality strong{font-weight:600}
+
+/* SKILLS LIST */
+.skill-row{display:flex;gap:6px;align-items:center;padding:5px 0;border-bottom:1px solid var(--border)}
+.skill-row:last-child{border:none}
+.skill-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0}
+.dot-must{background:#c03000}
+.dot-good{background:#1a5c3a}
+.dot-nice{background:#1e3a7a}
+.skill-text{font-size:12px;color:var(--text2);flex:1}
+.skill-badge{font-size:10px;padding:1px 6px;border-radius:4px}
+.b-must{background:#fff0e8;color:#a03000}
+.b-good{background:var(--s1bg);color:var(--s1)}
+.b-nice{background:var(--s2bg);color:var(--s2)}
+
+/* COMPANIES */
+.co-row{display:flex;gap:8px;align-items:flex-start;padding:6px 0;border-bottom:1px solid var(--border)}
+.co-row:last-child{border:none}
+.co-name{font-size:13px;font-weight:600;color:var(--text);min-width:110px}
+.co-note{font-size:11px;color:var(--text2);line-height:1.5}
+
+/* COURSE PANEL (right side) */
+.course-section{margin-bottom:20px}
+.cs-header{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.07em;color:var(--text3);font-family:'DM Mono',monospace;margin-bottom:8px;display:flex;align-items:center;gap:6px}
+.sem-dot{width:8px;height:8px;border-radius:50%}
+.sd1{background:var(--s1)}
+.sd2{background:var(--s2)}
+.sdc{background:var(--comp)}
+
+.course-card{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:10px 12px;margin-bottom:6px;border-left:3px solid transparent}
+.course-card.must{border-left-color:#c03000}
+.course-card.rec{border-left-color:var(--s1)}
+.course-card.opt{border-left-color:var(--s2)}
+.course-card.skip{border-left-color:var(--border2);opacity:.65}
+.cc-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:3px}
+.cc-name{font-size:12px;font-weight:600;color:var(--text);flex:1;line-height:1.3}
+.cc-cred{font-family:'DM Mono',monospace;font-size:10px;color:var(--text3);white-space:nowrap}
+.cc-why{font-size:11px;color:var(--text2);line-height:1.5}
+.cc-badge{font-size:9px;padding:2px 6px;border-radius:4px;margin-top:4px;display:inline-block}
+.b-c1{background:#fff0e8;color:#a03000}
+.b-c2{background:var(--s1bg);color:var(--s1)}
+.b-c3{background:var(--s2bg);color:var(--s2)}
+.b-c4{background:#f5edf8;color:#5a1a7a}
+.credit-tracker{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:10px 12px;margin-bottom:14px}
+.ct-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}
+.ct-label{font-size:11px;color:var(--text3);font-family:'DM Mono',monospace}
+.ct-val{font-size:12px;font-weight:600}
+.ct-bar{height:5px;border-radius:3px;background:var(--border);overflow:hidden;margin-bottom:8px}
+.ct-fill{height:100%;border-radius:3px;background:var(--s1);transition:width .3s}
+.ct-total{font-size:12px;color:var(--text2);text-align:center;padding-top:4px;border-top:1px solid var(--border)}
+.ct-total b{color:var(--text)}
+
+.legend-row{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.leg-item{display:flex;gap:5px;align-items:center;font-size:11px;color:var(--text3)}
+.leg-line{width:14px;height:3px;border-radius:2px}
+
+/* TARUN NOTE */
+.tnote{background:#fff9e6;border:1px solid #f0d090;border-radius:8px;padding:10px 12px;font-size:11px;color:#7a5500;line-height:1.6;margin-top:12px}
+.tnote-label{font-weight:600;margin-bottom:3px;font-size:10px;text-transform:uppercase;letter-spacing:.05em}
+
+/* HIDDEN */
+.view{display:none}.view.on{display:grid}
+</style>
+</head>
+<body>
+
+<div class="hdr">
+  <div class="hdr-top"><h1>Career × Courses</h1></div>
+  <div class="hdr-desc">Pick a career path to see required skills, recommended courses, salary ranges, and honest reality checks for your background</div>
+</div>
+
+<div class="job-tabs" id="tabs"></div>
+
+<div id="views"></div>
+
+<script>
+const JOBS = [
+  {
+    id:'mle',
+    emoji:'⚙️',
+    name:'ML Engineer',
+    tagline:'Build, train, and ship ML systems at production scale',
+    salEntry:'£45–60k',
+    sal3yr:'£70–95k',
+    salNotes:'London median £75k all levels · Edinburgh/remote £55–70k',
+    reality:`<strong>Can you get this with just an MSc and no ML industry experience?</strong> Yes — this is actually the most realistic path for you. Your Lumi deployment (350M model, production app, 300+ users) IS real-world ML experience, even if you don't call it that. ML Engineer roles in 2026 care about: can you train a model, evaluate it properly, deploy it, and monitor it? You've done all four. The MSc closes the "formal ML training" gap and gives you the credential. Companies like Faculty AI, Tractable, and Ocado explicitly hire fresh MSc grads for junior MLE roles. This is your floor — not your ceiling.`,
+    skills:[
+      {t:'PyTorch / JAX — deep level, not just scripts',k:'must'},
+      {t:'ML training pipelines (data loading, distributed training)',k:'must'},
+      {t:'Model evaluation and experiment tracking (W&B, MLflow)',k:'must'},
+      {t:'Production deployment (Docker, FastAPI, cloud)',k:'must'},
+      {t:'Python at senior engineer level (profiling, async, OOP)',k:'must'},
+      {t:'SQL and data engineering basics',k:'good'},
+      {t:'Cloud ML (AWS SageMaker, GCP Vertex AI)',k:'good'},
+      {t:'A/B testing and statistical significance',k:'good'},
+      {t:'CI/CD and ML versioning (DVC, Git LFS)',k:'nice'},
+      {t:'C++ for inference optimization',k:'nice'},
+    ],
+    companies:[
+      {n:'Faculty AI',d:'Grad-friendly applied ML, NHS/BBC/gov clients. Best first job for breadth.'},
+      {n:'Tractable',d:'Production CV at scale. Structured, good mentorship, real ML systems.'},
+      {n:'Ocado Technology',d:'Grad scheme open, explicitly wants MSc+ML. Rotation across robotics and ML.'},
+      {n:'Wayve',d:'Harder to get but possible. End-to-end ML stack, very strong engineers.'},
+      {n:'Quantexa',d:'Fintech ML unicorn. Good pay, solid production ML culture.'},
+    ],
+    sem1:[
+      {name:'Probabilistic Modelling and Reasoning',code:'INFR11134',credits:20,priority:'must',why:'The theoretical backbone of all ML. Bayesian inference, uncertainty quantification, graphical models. Every MLE interview at a serious company assumes this.'},
+      {name:'Machine Learning Practical',code:'INFR11132',credits:20,priority:'must',why:'100% coursework — you build and evaluate real DL systems. The portfolio pieces you make here go straight on your CV. Forces the evaluation discipline you currently skip.'},
+      {name:'Accelerated NLP',code:'INFR11125',credits:20,priority:'rec',why:'Adds LLM/transformer depth. Most MLE roles in 2026 touch language models somewhere. Also Ponti connection.'},
+    ],
+    sem2:[
+      {name:'Machine Learning Systems',code:'INFR11269',credits:20,priority:'must',why:'This is THE course for MLE. Distributed training, inference optimization, serving systems. Taught by Luo Mai. 100% coursework = real systems you build.'},
+      {name:'Advanced Topics in ML',code:'INFR11286',credits:20,priority:'rec',why:'Deep learning theory — scaling laws, generalization. Separates engineers who understand WHY from those who just run experiments. 100% exam though.'},
+      {name:'Advanced Topics in NLP',code:'INFR11287',credits:20,priority:'opt',why:'If you took ANLP in Sem 1, this deepens it. RLHF, alignment, modern LLM training. Good for MLE at AI-native companies.'},
+      {name:'Applied Cloud Programming',code:'INFR11245',credits:10,priority:'opt',why:'10 credits, 100% coursework. AWS/GCP deployment. Practical and directly hireable skill. Good filler.'},
+    ],
+    skip:'Skip Applied Machine Learning (you\'re past it). Skip MLPR (overlaps with PMR). Skip anything non-ML in Sem 1.',
+    tarun:'Your Lumi project is your secret weapon here — 300+ users, on-device inference, production deployment. Frame this as MLE experience, not a side project. The MSc fills the theory gap. MLP in Sem 1 + MLS in Sem 2 is the combination that makes you immediately hireable as a junior MLE. This is your most achievable path and your safety net.'
+  },
+
+  {
+    id:'research',
+    emoji:'🔬',
+    name:'Research Engineer',
+    tagline:'Advance the frontier — work at the boundary of research and engineering',
+    salEntry:'£55–75k',
+    sal3yr:'£85–130k',
+    salNotes:'DeepMind Research Engineer London £90–130k · Wayve Research SW £70–90k entry',
+    reality:`<strong>Honest truth: this is harder to get straight from an MSc without a paper.</strong> Research Engineer at DeepMind, Wayve, or Anthropic is a competitive role. They want people who can both implement things AND contribute research ideas. The bar is higher than MLE. That said — it's not impossible from Edinburgh with the right dissertation. The key is: your dissertation needs to produce results you can talk about as a research contribution, not just an implementation. Edinburgh MSc graduates DO get Research Engineer roles, but typically after a strong dissertation + 1-2 years as an MLE first. The direct path needs the DeepMind Student Researcher programme (apply October) or a paper.`,
+    skills:[
+      {t:'Deep ML theory (you can read and implement papers)',k:'must'},
+      {t:'Research methodology — hypothesis, experiment, analysis',k:'must'},
+      {t:'Paper reading speed — 3-5 papers/week comfortably',k:'must'},
+      {t:'PyTorch at research level (custom ops, autograd)',k:'must'},
+      {t:'Academic writing and presentation',k:'must'},
+      {t:'Strong probability and statistics (PMR level)',k:'must'},
+      {t:'Publication or preprint (even workshop paper)',k:'good'},
+      {t:'Familiarity with a specific research area deeply',k:'good'},
+      {t:'CUDA / GPU programming',k:'nice'},
+      {t:'Contribution to open source ML',k:'nice'},
+    ],
+    companies:[
+      {n:'Google DeepMind',d:'Pinnacle. Student Researcher programme is your in during MSc — apply October.'},
+      {n:'Wayve',d:'Research SW Engineer roles exist. VLM + embodied AI research direction maps to your work.'},
+      {n:'Hugging Face',d:'Open-source ML research. Paris-based but remote-friendly. Strong research culture.'},
+      {n:'Mistral AI',d:'Paris, no visa issues (EU). Small elite team doing frontier LLM research.'},
+      {n:'Cohere',d:'London office. NLP/LLM research engineering. Edinburgh NLP connections.'},
+    ],
+    sem1:[
+      {name:'Probabilistic Modelling and Reasoning',code:'INFR11134',credits:20,priority:'must',why:'Non-negotiable for research. PMR is the mathematical language every research engineer must speak. Bayesian methods, variational inference, GPs. DeepMind interviews test this directly.'},
+      {name:'Accelerated NLP',code:'INFR11125',credits:20,priority:'must',why:'Taught by Ponti — your research supervisor target. Taking his course is how you get the relationship that leads to the dissertation that leads to the paper.'},
+      {name:'Machine Learning Practical',code:'INFR11132',credits:20,priority:'rec',why:'Forces you to evaluate experiments properly — the research habit you need to develop. 100% coursework gives you real results to discuss.'},
+    ],
+    sem2:[
+      {name:'Advanced Topics in ML',code:'INFR11286',credits:20,priority:'must',why:'This is the most research-relevant course on the programme. Scaling laws, NTK theory, diffusion models, GFlowNets. Malkin is at the frontier. 100% exam means you really have to know it.'},
+      {name:'Advanced Topics in NLP',code:'INFR11287',credits:20,priority:'must',why:'RLHF, alignment, multimodal LLMs — the exact topics at the frontier of LLM research. Alessandro Suglia does VLM grounding research directly adjacent to NanoChat.'},
+      {name:'Machine Learning Systems',code:'INFR11269',credits:10,priority:'rec',why:'Research engineers at production labs need systems knowledge too. Luo Mai\'s course is 20cr but if you\'re full at 50cr in Sem 2, keep the concept in mind for self-study.'},
+    ],
+    skip:'Skip anything non-ML. Your 100 credits should be entirely ML/NLP theory and research methods. Don\'t waste credits on HCI, cloud, or databases.',
+    tarun:'Your NanoChat project — properly framed and with the missing experiment added — is your research credential. The dissertation is your paper opportunity. The path: email Ponti in October → IRR on efficient multimodal inference → dissertation that extends NanoChat systematically → submit to EMNLP workshop or similar by August → apply to DeepMind Student Researcher → graduate with a preprint. That sequence makes you a research engineer candidate, not just an MLE. Hard but doable.'
+  },
+
+  {
+    id:'nlp',
+    emoji:'💬',
+    name:'NLP / LLM Engineer',
+    tagline:'Build language models, fine-tune LLMs, ship AI language products',
+    salEntry:'£45–65k',
+    sal3yr:'£75–110k',
+    salNotes:'Entry NLP with MSc: £45k median (PayScale 2026) · Senior NLP London: £90–130k',
+    reality:`<strong>This is arguably the hottest and most accessible role for your background right now.</strong> Your Lumi app used LoRA fine-tuning on custom data. Your RAG assistant used embeddings and LLM APIs. You've already done NLP engineering — you just haven't called it that. NLP Engineer in 2026 means: someone who can fine-tune LLMs, build RAG pipelines, evaluate model outputs, and ship language AI products. That's literally what you've built. The MSc + strong NLP courses turns this from "I've done some LLM stuff" to "I have formal NLP training + production deployment experience." Companies like ElevenLabs, Cohere, and every startup building on GPT/Claude are hiring for this.`,
+    skills:[
+      {t:'Transformer architecture in depth (attention, positional encoding)',k:'must'},
+      {t:'Fine-tuning methods (LoRA, QLoRA, full fine-tuning)',k:'must'},
+      {t:'RAG systems (chunking, embedding, retrieval, reranking)',k:'must'},
+      {t:'LLM evaluation (BLEU, ROUGE, human eval, LLM-as-judge)',k:'must'},
+      {t:'Prompt engineering and instruction tuning',k:'must'},
+      {t:'HuggingFace ecosystem (transformers, datasets, PEFT)',k:'must'},
+      {t:'RLHF and preference learning concepts',k:'good'},
+      {t:'Vector databases (Pinecone, Weaviate, Chroma)',k:'good'},
+      {t:'Multilingual models and tokenization',k:'nice'},
+      {t:'Speech models (Whisper, TTS) if targeting ElevenLabs',k:'nice'},
+    ],
+    companies:[
+      {n:'ElevenLabs',d:'Voice AI — TTS, voice cloning, conversational agents. London. Fast growth, great engineers.'},
+      {n:'Cohere',d:'Enterprise LLM API. London office. Edinburgh NLP group connections. Strong research culture.'},
+      {n:'Wayve',d:'Language-conditioned driving — VLA models. Your multimodal background directly relevant.'},
+      {n:'Faculty AI',d:'LLM applications for NHS, BBC, government. Applied NLP engineering, good learning env.'},
+      {n:'Any LLM startup',d:'Dozens of London AI startups building on LLMs need NLP engineers. High demand, low supply.'},
+    ],
+    sem1:[
+      {name:'Accelerated NLP',code:'INFR11125',credits:20,priority:'must',why:'This IS the course for this path. Taught by Ponti. Full transformer pipeline, language models, pre-training, fine-tuning. The theoretical foundation for everything you\'ve been doing in practice.'},
+      {name:'Probabilistic Modelling and Reasoning',code:'INFR11134',credits:20,priority:'must',why:'Language models are probabilistic models. Understanding the theory makes you a better NLP engineer — you\'ll understand WHY sampling works, what perplexity means, how RLHF relates to preference modelling.'},
+      {name:'Machine Learning Practical',code:'INFR11132',credits:20,priority:'rec',why:'Build NLP pipelines properly with experiment tracking and evaluation. The discipline of proper evaluation is what separates junior from senior NLP engineers.'},
+    ],
+    sem2:[
+      {name:'Advanced Topics in NLP',code:'INFR11287',credits:20,priority:'must',why:'The frontier NLP course. RLHF, instruction tuning, multimodal LLMs, RAG, agents. This is literally the job description of an NLP engineer in 2026. Take it.'},
+      {name:'Advanced Topics in ML',code:'INFR11286',credits:20,priority:'rec',why:'Deeper theory for understanding LLM training dynamics, scaling laws, why models generalize. Makes you a better NLP engineer, not just a practitioner.'},
+      {name:'Machine Learning Systems',code:'INFR11269',credits:20,priority:'opt',why:'If you want to work on LLM inference optimization (vLLM, speculative decoding, KV cache) — which ElevenLabs and production LLM companies care about — this course gives you that layer.'},
+      {name:'Automatic Speech Recognition',code:'INFR11033',credits:10,priority:'opt',why:'Only if targeting ElevenLabs or voice AI specifically. Edinburgh speech group is world-class. 10 credits, pairs well with NLP track.'},
+    ],
+    skip:'Skip robotics and vision courses unless they\'re also vision-language (VLM). Skip anything not in the NLP/ML theory stack.',
+    tarun:'This is probably your strongest fit right now given your actual project portfolio. RAG assistant + LoRA fine-tuning + LLM APIs = you\'ve already been doing NLP engineering. The ANLP → ATNLP pipeline at Edinburgh is basically a two-course specialization in exactly what the industry wants. Your NanoChat project — VLM, projection layers, context compression — is frontier NLP/multimodal work. With ANLP in Sem 1 (Ponti teaches it), you might literally be taking a class taught by your dissertation supervisor while building the foundation for your NLP career. This path has the highest probability of a good job offer from the companies we care about.'
+  },
+
+  {
+    id:'robotics',
+    emoji:'🤖',
+    name:'Robotics Engineer',
+    tagline:'Build software for physical robots — perception, control, autonomy',
+    salEntry:'£40–60k',
+    sal3yr:'£65–90k',
+    salNotes:'London robotics median £100k (IT Jobs Watch, May 2026) · entry ~£40–55k with MSc',
+    reality:`<strong>The supply gap in UK robotics is real — and it's your advantage.</strong> There are only ~9,000 active robotics professionals in the UK against massive demand. The catch: Robotics Engineering is a specialist role that really wants you to know ROS2, motion planning, sensor fusion, and control theory. An MSc in AI gets you closer than a CS degree alone, but you'll need to self-study ROS2 seriously alongside your courses. The upside: the National Robotarium is literally next to you at Edinburgh, Ocado is hiring grad-scheme robotics ML engineers, and companies like Wayve and CMR Surgical are growing fast. One important thing: this path benefits most from Advanced Robotics (quota 52!) — sign up the moment registration opens.`,
+    skills:[
+      {t:'ROS2 — this is the industry standard, must self-study',k:'must'},
+      {t:'C++ for real-time robot systems',k:'must'},
+      {t:'Python for ML integration',k:'must'},
+      {t:'Motion planning algorithms (RRT, MPC)',k:'must'},
+      {t:'Sensor fusion (Kalman filters, SLAM)',k:'must'},
+      {t:'Simulation (Isaac Sim, Gazebo, PyBullet)',k:'good'},
+      {t:'Computer vision (perception for robots)',k:'good'},
+      {t:'Reinforcement learning for control',k:'good'},
+      {t:'Hardware interfacing and embedded systems basics',k:'nice'},
+      {t:'URDF, kinematics, dynamics',k:'nice'},
+    ],
+    companies:[
+      {n:'Ocado Technology',d:'Grad scheme open now. 600 robots per warehouse. ROS2 + ML. Best entry-level robotics role in UK.'},
+      {n:'National Robotarium',d:'Edinburgh. Research + industry projects. Best networking asset during your MSc.'},
+      {n:'CMR Surgical',d:'Surgical robotics, Cambridge. Perception + ML roles. Very defensible niche.'},
+      {n:'Wayve',d:'Autonomous vehicles — robotics at the software level. VLM + control + perception.'},
+      {n:'Boston Dynamics UK',d:'Growing UK presence. Prestige hire — competitive but worth targeting late-MSc.'},
+    ],
+    sem1:[
+      {name:'Advanced Robotics',code:'INFR11213',credits:20,priority:'must',why:'⚠️ QUOTA 52 SEATS — register the moment it opens. Sethu Vijayakumar is world-class. Motion planning, robot learning, whole-body control. The core robotics engineering course.'},
+      {name:'Probabilistic Modelling and Reasoning',code:'INFR11134',credits:20,priority:'must',why:'State estimation, Kalman filters, Bayesian sensor fusion — robotics is fundamentally probabilistic. PMR gives you the mathematical tools.'},
+      {name:'Applied Machine Learning',code:'INFR11211',credits:20,priority:'opt',why:'If you want a lighter Sem 1 (ARO is already 20cr + exam), AML gives you ML breadth. But honestly drop this for MLP if you want portfolio pieces.'},
+    ],
+    sem2:[
+      {name:'Advanced Topics in NLP',code:'INFR11287',credits:20,priority:'rec',why:'Language-conditioned robotics (VLA models, RT-2, language instructions for robots) is the frontier. ATNLP covers multimodal LLMs which connects directly.'},
+      {name:'Machine Learning Systems',code:'INFR11269',credits:20,priority:'rec',why:'Real-time ML on robot hardware requires systems thinking. On-device inference, low-latency serving — you\'ve already done this with Lumi, now learn it properly.'},
+      {name:'Reinforcement Learning',code:'INFR11010',credits:10,priority:'must',why:'RL for robot control is everywhere. 10 credits covers all core algorithms (MDP, Q-learning, PPO). Essential for robotics ML roles.'},
+      {name:'Advanced Topics in ML',code:'INFR11286',credits:20,priority:'opt',why:'If you have room, deep ML theory helps for research-flavoured robotics roles. Otherwise skip for RL + MLS combination.'},
+    ],
+    skip:'If going robotics track, you can deprioritize pure NLP depth. But keep at least one NLP course — language-conditioned robotics is the future.',
+    tarun:'Robotics is your most differentiated path but requires the most self-study outside class. Start learning ROS2 NOW — before September. Do the official ROS2 tutorials (ros.org), build a simple publisher/subscriber, get familiar with the ecosystem. Your Adobe frontend skills are genuinely useful here — robot teleoperation UIs, monitoring dashboards, and fleet management tools all need good frontend engineers who also understand the ML stack. That combination doesn\'t exist in most robotics engineers. The Advanced Robotics course with Vijayakumar + Ocado grad scheme is your clearest path.'
+  },
+
+  {
+    id:'rl',
+    emoji:'🎮',
+    name:'RL / AI Agents Engineer',
+    tagline:'Build learning systems that act — agents, games, simulations, RLHF',
+    salEntry:'£50–70k',
+    sal3yr:'£80–120k',
+    salNotes:'Rarer role, commands premium · AI safety orgs (Anthropic, DeepMind) £80–120k · game AI / robotics RL £60–85k',
+    reality:`<strong>RL is one of the most intellectually exciting but hardest-to-hire-for tracks.</strong> Pure RL engineering roles are rarer than MLE or NLP roles. The two places RL shows up most in industry: (1) RLHF/alignment at AI labs (Anthropic, DeepMind, OpenAI) — very competitive, (2) robotics control at companies like Wayve, Boston Dynamics, physical AI companies. The good news: RL skills compound well. Someone who understands RL deeply + can build ML systems is highly valued. The bad news: entry-level "RL engineer" jobs almost don't exist — you typically come in as an MLE with RL skills. The realistic play is: MLE foundation + strong RL courses + dissertation that uses RL → apply to AI safety/alignment roles or robotics companies.`,
+    skills:[
+      {t:'MDPs, dynamic programming, Bellman equations',k:'must'},
+      {t:'Policy gradient methods (PPO, SAC, REINFORCE)',k:'must'},
+      {t:'Deep Q-networks and actor-critic architectures',k:'must'},
+      {t:'Exploration strategies (UCB, Thompson sampling)',k:'must'},
+      {t:'RLHF — reward modelling, preference learning',k:'must'},
+      {t:'Simulation environments (Gym, Isaac, MuJoCo)',k:'good'},
+      {t:'Multi-agent RL',k:'good'},
+      {t:'Model-based RL and world models',k:'good'},
+      {t:'Safe RL and constrained optimization',k:'nice'},
+      {t:'GFlowNets (Malkin, ATML course)',k:'nice'},
+    ],
+    companies:[
+      {n:'Google DeepMind',d:'The RL company. AlphaGo, AlphaFold, Gemini — all RL at the core. Extremely competitive.'},
+      {n:'Wayve',d:'RL for autonomous driving. End-to-end learned control. Strong RL team.'},
+      {n:'Anthropic',d:'RLHF/Constitutional AI. London office. Very competitive but Edinburgh grads have been hired.'},
+      {n:'Latitude / game AI startups',d:'Game-playing AI, emergent behaviours. More accessible entry point for RL skills.'},
+      {n:'Any robotics company',d:'RL for control is valued at Ocado, CMR, National Robotarium. Side door into RL roles.'},
+    ],
+    sem1:[
+      {name:'Probabilistic Modelling and Reasoning',code:'INFR11134',credits:20,priority:'must',why:'RL is deeply probabilistic — MDPs are stochastic, reward functions are uncertain, RLHF is Bayesian preference learning. PMR gives you the mathematical foundation.'},
+      {name:'Accelerated NLP',code:'INFR11125',credits:20,priority:'rec',why:'RLHF connects RL to language models. Understanding transformers + NLP is needed to work on alignment-flavoured RL. Also Ponti connection.'},
+      {name:'Machine Learning Practical',code:'INFR11132',credits:20,priority:'rec',why:'Building and evaluating RL experiments properly requires good ML engineering habits. MLP drills this.'},
+    ],
+    sem2:[
+      {name:'Advanced Topics in ML',code:'INFR11286',credits:20,priority:'must',why:'GFlowNets (Malkin), diffusion models, learning theory — ATML has the most RL-adjacent content of any Sem 2 course. Malkin literally works on RL-inspired generative models.'},
+      {name:'Reinforcement Learning',code:'INFR11010',credits:10,priority:'must',why:'The core RL theory course. 10 credits covers everything: MDPs, Q-learning, policy gradients, actor-critic. Essential and manageable alongside ATML.'},
+      {name:'Advanced Topics in NLP',code:'INFR11287',credits:20,priority:'rec',why:'RLHF is covered here — preference learning, reward modelling, Constitutional AI concepts. If you want alignment/safety RL roles, you need this.'},
+      {name:'Machine Learning Systems',code:'INFR11269',credits:20,priority:'opt',why:'RL at production scale needs systems thinking. Training RL agents at scale is a systems problem. But may be tight credits-wise.'},
+    ],
+    skip:'You\'re already at 70 credits in Sem 2 if you take ATML + RL + ATNLP. Either drop ATNLP to 60cr or move one course out. RL (10cr) + ATML (20cr) + ATNLP (20cr) = 50cr Sem 2 electives — perfect.',
+    tarun:'RL is intellectually the most aligned with your curiosity profile — you like understanding why things work. But it\'s the hardest path to a direct job offer. My recommendation: take RL (10cr) in Sem 2 as part of your plan regardless of which track you choose — it adds 10 credits of foundational knowledge that applies to robotics, NLP (RLHF), and research. The full RL Engineer path makes most sense if you\'re aiming for DeepMind or Anthropic specifically. For those roles the ATML course (Malkin) + strong dissertation + RL course is the combination.'
+  },
+
+  {
+    id:'mlr',
+    emoji:'🦾',
+    name:'ML for Robotics / Embodied AI',
+    tagline:'The frontier: physical AI — robots that see, reason, and act using deep ML',
+    salEntry:'£55–70k',
+    sal3yr:'£80–110k',
+    salNotes:'Wayve ML Engineer London: £65–90k entry · Ocado ML Robotics: £55–75k · premium for rare combo',
+    reality:`<strong>This is the most exciting and arguably best-positioned path for your specific background.</strong> "ML for Robotics" is not really a job title yet — it's an emerging combination that companies like Wayve, Figure, Boston Dynamics, and physical AI startups are desperately trying to hire for. It's the intersection of: ML engineering + robotics systems + computer vision + simulation. The reason it commands a premium: almost nobody has all three. A CS grad knows ML but not robotics. A robotics grad knows systems but not modern ML. You — with IIT CS, Adobe production experience, VLM projects, and an MSc that covers both — can position yourself in this gap. The dissertation is key: a project at the intersection of learned perception + physical systems is your differentiator.`,
+    skills:[
+      {t:'Computer vision — perception for real-world systems',k:'must'},
+      {t:'Vision-language models (VLMs, multimodal transformers)',k:'must'},
+      {t:'Sim-to-real transfer techniques',k:'must'},
+      {t:'ROS2 (self-study essential — start now)',k:'must'},
+      {t:'Reinforcement learning for control',k:'must'},
+      {t:'Sensor fusion and state estimation',k:'good'},
+      {t:'PyTorch + CUDA for real-time inference on robot hardware',k:'good'},
+      {t:'Imitation learning / learning from demonstrations',k:'good'},
+      {t:'SLAM and mapping',k:'nice'},
+      {t:'Embodied AI datasets (Open X-Embodiment, etc.)',k:'nice'},
+    ],
+    companies:[
+      {n:'Wayve',d:'The top target. Embodied AI for autonomous vehicles. End-to-end VLM-to-action. Your NanoChat work is directly relevant.'},
+      {n:'Physical Intelligence (Pi)',d:'San Francisco but growing. The frontier company for general robot intelligence. Reach goal.'},
+      {n:'National Robotarium',d:'Edinburgh — dissertation project potential + research role. Best starting point.'},
+      {n:'Shadow Robot',d:'Dexterous manipulation + AI. Dissertation partnership first, then employment.'},
+      {n:'CMR Surgical',d:'ML for surgical robots. Perception, safety-critical AI. Cambridge-based.'},
+    ],
+    sem1:[
+      {name:'Advanced Robotics',code:'INFR11213',credits:20,priority:'must',why:'⚠️ 52 seats — register immediately. The physical robotics foundation: kinematics, motion planning, control. You need this if you want to be credible to robotics companies.'},
+      {name:'Probabilistic Modelling and Reasoning',code:'INFR11134',credits:20,priority:'must',why:'State estimation in robotics IS Bayesian inference. Kalman filters, particle filters, SLAM all derive from PMR foundations. Non-negotiable.'},
+      {name:'Image and Vision Computing',code:'INFR11140',credits:10,priority:'rec',why:'10cr visual perception foundations. Why your BLIP-2 encoder works, how CNNs see, feature detection. Fills the CV theory gap in your background.'},
+    ],
+    sem2:[
+      {name:'Advanced Topics in NLP',code:'INFR11287',credits:20,priority:'must',why:'Language-conditioned robotics (RT-2, VLA models, natural language instructions for robots) is exactly what Wayve and frontier robotics companies build. ATNLP covers multimodal LLMs and grounding.'},
+      {name:'Reinforcement Learning',code:'INFR11010',credits:10,priority:'must',why:'RL for robot control — policy learning, sim-to-real. 10 credits, fits alongside ATNLP + MLS perfectly.'},
+      {name:'Machine Learning Systems',code:'INFR11269',credits:20,priority:'must',why:'Real-time inference on robot hardware is a systems problem. Luo Mai\'s course gives you the tools. Your Lumi <100ms experience is the starting point — this is the next level.'},
+    ],
+    skip:'You\'re at 50cr Sem 2 (ATNLP 20 + RL 10 + MLS 20) — perfect. Sem 1: ARO 20 + PMR 20 + IVC 10 = 50cr. Clean plan. ATML and Sem 1 ANLP are both good but you don\'t have room — they can be self-studied.',
+    tarun:'This path is built around your actual strengths. VLM work (NanoChat), on-device ML (Lumi), production deployment experience, IIT CS foundations. The missing pieces: ROS2 (self-study starting now), and the Advanced Robotics course with Vijayakumar (register immediately in September). Your dissertation should be at the intersection of vision-language + physical systems — something like "language-conditioned object manipulation using VLMs" or "visual context compression for real-time robot decision-making" (which is literally your NanoChat idea applied to robotics). Wayve is your target company. The path is real.'
+  },
+];
+
+function buildTab(j){
+  return `<div class="job-tab" data-id="${j.id}" onclick="show('${j.id}')"><span class="emoji">${j.emoji}</span>${j.name}</div>`;
+}
+
+function priorityClass(p){return p==='must'?'must':p==='rec'?'rec':p==='opt'?'opt':'skip'}
+function priorityBadge(p){
+  if(p==='must') return '<span class="cc-badge b-c1">★ Must take</span>';
+  if(p==='rec') return '<span class="cc-badge b-c2">Recommended</span>';
+  if(p==='opt') return '<span class="cc-badge b-c3">Good option</span>';
+  return '<span class="cc-badge b-c4">Lower priority</span>';
+}
+
+function calcCredits(courses){
+  return courses.filter(c=>c.priority==='must'||c.priority==='rec').reduce((s,c)=>s+c.credits,0);
+}
+
+function buildView(j){
+  const s1cr = calcCredits(j.sem1);
+  const s2cr = calcCredits(j.sem2);
+  const total = s1cr + s2cr;
+  const s1pct = Math.min(100,(s1cr/50)*100);
+  const s2pct = Math.min(100,(s2cr/50)*100);
+
+  const sem1html = j.sem1.map(c=>`
+    <div class="course-card ${priorityClass(c.priority)}">
+      <div class="cc-top"><div class="cc-name">${c.name}</div><div class="cc-cred">${c.credits}cr</div></div>
+      <div class="cc-why">${c.why}</div>
+      ${priorityBadge(c.priority)}
+    </div>
+  `).join('');
+
+  const sem2html = j.sem2.map(c=>`
+    <div class="course-card ${priorityClass(c.priority)}">
+      <div class="cc-top"><div class="cc-name">${c.name}</div><div class="cc-cred">${c.credits}cr</div></div>
+      <div class="cc-why">${c.why}</div>
+      ${priorityBadge(c.priority)}
+    </div>
+  `).join('');
+
+  const skillshtml = j.skills.map(s=>`
+    <div class="skill-row">
+      <div class="skill-dot ${s.k==='must'?'dot-must':s.k==='good'?'dot-good':'dot-nice'}"></div>
+      <div class="skill-text">${s.t}</div>
+      <span class="skill-badge ${s.k==='must'?'b-must':s.k==='good'?'b-good':'b-nice'}">${s.k==='must'?'Essential':s.k==='good'?'Important':'Nice to have'}</span>
+    </div>
+  `).join('');
+
+  const coshtml = j.companies.map(c=>`
+    <div class="co-row">
+      <div class="co-name">${c.n}</div>
+      <div class="co-note">${c.d}</div>
+    </div>
+  `).join('');
+
+  return `
+  <div class="view body" id="view-${j.id}">
+    <div class="left">
+      <div class="job-hero">
+        <div class="job-title-row">
+          <span class="job-emoji">${j.emoji}</span>
+          <div><div class="job-name">${j.name}</div><div class="job-tagline">${j.tagline}</div></div>
+        </div>
+        <div class="salary-row">
+          <div class="sal-card"><div class="sal-label">Entry (post-MSc)</div><div class="sal-val">${j.salEntry}</div><div class="sal-sub">year 1</div></div>
+          <div class="sal-card"><div class="sal-label">After 3 years</div><div class="sal-val">${j.sal3yr}</div><div class="sal-sub">with progression</div></div>
+        </div>
+        <div style="font-size:11px;color:var(--text3);margin-bottom:12px">${j.salNotes}</div>
+        <div class="reality">${j.reality}</div>
+      </div>
+      <div class="sec">
+        <div class="sec-title">Skills you need</div>
+        <div style="margin-bottom:6px;display:flex;gap:10px;flex-wrap:wrap">
+          <div class="leg-item"><div style="width:7px;height:7px;border-radius:50%;background:#c03000;flex-shrink:0"></div><span style="font-size:11px;color:var(--text3)">Essential</span></div>
+          <div class="leg-item"><div style="width:7px;height:7px;border-radius:50%;background:var(--s1);flex-shrink:0"></div><span style="font-size:11px;color:var(--text3)">Important</span></div>
+          <div class="leg-item"><div style="width:7px;height:7px;border-radius:50%;background:var(--s2);flex-shrink:0"></div><span style="font-size:11px;color:var(--text3)">Nice to have</span></div>
+        </div>
+        ${skillshtml}
+      </div>
+      <div class="sec">
+        <div class="sec-title">Target companies</div>
+        ${coshtml}
+      </div>
+    </div>
+    <div class="right">
+      <div class="credit-tracker">
+        <div class="ct-row"><span class="ct-label">Sem 1 (must+rec)</span><span class="ct-val" style="color:var(--s1)">${s1cr}cr / ~50cr</span></div>
+        <div class="ct-bar"><div class="ct-fill" style="width:${s1pct}%;background:var(--s1)"></div></div>
+        <div class="ct-row"><span class="ct-label">Sem 2 (must+rec)</span><span class="ct-val" style="color:var(--s2)">${s2cr}cr / ~50cr</span></div>
+        <div class="ct-bar"><div class="ct-fill" style="width:${s2pct}%;background:var(--s2)"></div></div>
+        <div class="ct-total">Total elective recommendation: <b>${total}cr / 100cr</b> · add optional courses to fill gaps</div>
+      </div>
+      <div class="legend-row">
+        <div class="leg-item"><div class="leg-line" style="background:#c03000"></div>Must take</div>
+        <div class="leg-item"><div class="leg-line" style="background:var(--s1)"></div>Recommended</div>
+        <div class="leg-item"><div class="leg-line" style="background:var(--s2)"></div>Good option</div>
+      </div>
+      <div class="course-section">
+        <div class="cs-header"><div class="sem-dot sd1"></div>Semester 1 courses</div>
+        ${sem1html}
+      </div>
+      <div class="course-section">
+        <div class="cs-header"><div class="sem-dot sd2"></div>Semester 2 courses</div>
+        ${sem2html}
+      </div>
+      ${j.skip?`<div class="sec"><div class="sec-title">What to skip</div><div style="font-size:12px;color:var(--text2);line-height:1.6">${j.skip}</div></div>`:''}
+      <div class="tnote"><div class="tnote-label">★ Tarun's specific context</div>${j.tarun}</div>
+    </div>
+  </div>`;
+}
+
+// Build DOM
+document.getElementById('tabs').innerHTML = JOBS.map(buildTab).join('');
+document.getElementById('views').innerHTML = JOBS.map(buildView).join('');
+
+function show(id){
+  document.querySelectorAll('.job-tab').forEach(t=>t.classList.toggle('on',t.dataset.id===id));
+  document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='view-'+id));
+}
+
+// Default
+show('mle');
+</script>
+</body>
+</html>

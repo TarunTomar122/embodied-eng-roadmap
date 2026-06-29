@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Masterplan — MSc AI Edinburgh</title>
+  <link rel="stylesheet" href="shared.css">
+  <style>
+    body.page-home {
+      background:
+        radial-gradient(ellipse 80% 60% at 50% -10%, rgba(0, 113, 227, 0.07), transparent),
+        var(--bg);
+    }
+
+    .home-nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 40px;
+      background: rgba(244, 244, 246, 0.75);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .home-nav-brand {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .home-nav-links {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .home-nav-links a {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      text-decoration: none;
+      padding: 8px 14px;
+      border-radius: 999px;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .home-nav-links a:hover {
+      background: var(--bg-tertiary);
+      color: var(--text);
+    }
+
+    .home-page {
+      padding-top: 100px;
+      margin: 0 auto;
+    }
+
+    .home-section-title {
+      font-size: 13px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-tertiary);
+      margin-bottom: 20px;
+    }
+
+    @media (max-width: 640px) {
+      .home-nav { padding: 14px 20px; }
+      .home-nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<nav class="home-nav">
+  <a href="index.html" class="home-nav-brand">Masterplan</a>
+  <div class="home-nav-links">
+    <a href="edinburgh_msc_ai_explorer_v2.html">Courses</a>
+    <a href="edinburgh_career_course_explorer.html">Careers</a>
+    <a href="embodied_ai_full_roadmap.html">Roadmap</a>
+  </div>
+</nav>
+
+<main class="home-page">
+  <section class="home-hero">
+    <div class="home-eyebrow">MSc Artificial Intelligence · University of Edinburgh</div>
+    <h1 class="home-title">Your masters,<br>mapped out.</h1>
+    <p class="home-subtitle">
+      Explore every course, compare career paths, and follow your full roadmap from pre-college prep through dissertation — all in one place.
+    </p>
+    <div class="home-stats">
+      <div>
+        <div class="home-stat-val">40+</div>
+        <div class="home-stat-label">Courses catalogued</div>
+      </div>
+      <div>
+        <div class="home-stat-val">6</div>
+        <div class="home-stat-label">Career paths mapped</div>
+      </div>
+      <div>
+        <div class="home-stat-val">4</div>
+        <div class="home-stat-label">Phases to graduation</div>
+      </div>
+      <div>
+        <div class="home-stat-val">100cr</div>
+        <div class="home-stat-label">Electives to plan</div>
+      </div>
+    </div>
+  </section>
+
+  <p class="home-section-title">Start exploring</p>
+  <div class="home-grid">
+
+    <a href="edinburgh_msc_ai_explorer_v2.html" class="home-card" style="--card-accent: #248a3d; --card-bg: #edf7ef">
+      <div class="home-card-icon">📚</div>
+      <h2 class="home-card-title">Course Explorer</h2>
+      <p class="home-card-desc">
+        Browse every MSc AI course with full details — topics, prerequisites, professors, and personalised notes on why each one matters for you.
+      </p>
+      <div class="home-card-meta">
+        <span class="home-card-tag">Filter by semester</span>
+        <span class="home-card-tag">Build your plan</span>
+        <span class="home-card-tag">Credit tracker</span>
+      </div>
+      <div class="home-card-arrow">Open explorer →</div>
+    </a>
+
+    <a href="edinburgh_career_course_explorer.html" class="home-card" style="--card-accent: #0071e3; --card-bg: #eef3ff">
+      <div class="home-card-icon">🎯</div>
+      <h2 class="home-card-title">Career × Courses</h2>
+      <p class="home-card-desc">
+        Pick a job type — ML Engineer, Research, NLP, Robotics, RL, Embodied AI — and see exactly which courses to take, skills to build, and companies to target.
+      </p>
+      <div class="home-card-meta">
+        <span class="home-card-tag">6 career paths</span>
+        <span class="home-card-tag">Salary ranges</span>
+        <span class="home-card-tag">Honest reality checks</span>
+      </div>
+      <div class="home-card-arrow">Compare paths →</div>
+    </a>
+
+    <a href="embodied_ai_full_roadmap.html" class="home-card" style="--card-accent: #6e3b9e; --card-bg: #f7f0fc">
+      <div class="home-card-icon">🦾</div>
+      <h2 class="home-card-title">Embodied AI Roadmap</h2>
+      <p class="home-card-desc">
+        The full journey from now through dissertation — pre-college prep, semester-by-semester course deep-dives, side projects, and your path to Wayve.
+      </p>
+      <div class="home-card-meta">
+        <span class="home-card-tag">4 phases</span>
+        <span class="home-card-tag">Week-by-week detail</span>
+        <span class="home-card-tag">Supervisor strategy</span>
+      </div>
+      <div class="home-card-arrow">View roadmap →</div>
+    </a>
+
+  </div>
+</main>
+
+</body>
+</html>

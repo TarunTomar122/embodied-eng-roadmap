@@ -1,0 +1,853 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Embodied AI Roadmap — Masterplan</title>
+<link rel="stylesheet" href="shared.css">
+<style>
+/* Page-specific overrides */
+.phase-nav{display:flex;gap:4px;flex-wrap:wrap;margin-top:10px}
+.pnav{padding:5px 14px;border-radius:20px;font-size:12px;font-weight:500;border:1px solid var(--bdr2);background:var(--surf2);color:var(--t2);cursor:pointer;transition:all .15s;white-space:nowrap}
+.pnav:hover{color:var(--text);border-color:var(--t3)}
+.pnav.on{color:#fff;border-color:transparent}
+.pnav.p0{background:var(--pre);border-color:var(--pre)}
+.pnav.p1{background:var(--s1);border-color:var(--s1)}
+.pnav.p2{background:var(--s2);border-color:var(--s2)}
+.pnav.p3{background:var(--diss);border-color:var(--diss)}
+
+/* PHASES */
+.phase{display:none;padding:20px}.phase.on{display:block}
+
+/* PHASE HEADER */
+.ph{display:flex;align-items:flex-start;gap:14px;margin-bottom:20px;padding:16px 18px;border-radius:12px;border:1px solid var(--bdr)}
+.ph.p0{background:var(--prebg);border-color:var(--prebdr)}
+.ph.p1{background:var(--s1bg);border-color:var(--s1bdr)}
+.ph.p2{background:var(--s2bg);border-color:var(--s2bdr)}
+.ph.p3{background:var(--disbg);border-color:var(--disbdr)}
+.ph-icon{font-size:28px;line-height:1;flex-shrink:0}
+.ph-title{font-size:18px;font-weight:600;line-height:1.2;margin-bottom:3px}
+.ph-sub{font-size:12px;opacity:.8}
+.ph-timing{font-family:'DM Mono',monospace;font-size:11px;margin-top:6px;opacity:.7}
+
+/* SECTION */
+.sec{margin-bottom:24px}
+.sec-hdr{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.07em;color:var(--t3);font-family:'DM Mono',monospace;margin-bottom:10px;display:flex;align-items:center;gap:6px}
+.sec-hdr .dot{width:8px;height:8px;border-radius:50%}
+
+/* GRID */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}
+.grid-3{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}
+
+/* COURSE CARD */
+.ccard{background:var(--surf);border:1px solid var(--bdr);border-radius:10px;overflow:hidden;box-shadow:var(--sh)}
+.ccard-top{padding:14px 16px 10px;border-bottom:1px solid var(--bdr)}
+.ct-row{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:4px}
+.ct-name{font-size:14px;font-weight:600;color:var(--text);line-height:1.3;flex:1}
+.ct-badge{font-size:10px;padding:2px 8px;border-radius:12px;white-space:nowrap;flex-shrink:0;font-weight:600}
+.badge-core{background:var(--mustbg);color:var(--must);border:1px solid var(--mustbdr)}
+.badge-side{background:var(--sidebg);color:var(--side);border:1px solid var(--sidebdr)}
+.ct-code{font-family:'DM Mono',monospace;font-size:10px;color:var(--t3);margin-bottom:4px}
+.ct-meta{display:flex;gap:8px;flex-wrap:wrap}
+.meta-tag{font-size:10px;padding:2px 7px;border-radius:4px;background:var(--surf2);color:var(--t2);border:1px solid var(--bdr)}
+.meta-tag.s1{background:var(--s1bg);color:var(--s1);border-color:var(--s1bdr)}
+.meta-tag.s2{background:var(--s2bg);color:var(--s2);border-color:var(--s2bdr)}
+.meta-tag.hard{background:#fce8e8;color:#8b1a1a}
+.meta-tag.med{background:#fff3e0;color:#8b4400}
+.meta-tag.easy{background:#e8f5ee;color:#1a5c3a}
+
+/* CLICKABLE CARD → MODAL */
+.ccard-clickable{cursor:pointer;transition:box-shadow .15s,transform .15s,border-color .15s}
+.ccard-clickable:hover{box-shadow:var(--sh2);transform:translateY(-1px);border-color:var(--bdr2)}
+.ccard-clickable .ccard-top{border-bottom:none;padding-bottom:14px}
+.card-hint{font-size:11px;color:var(--t3);padding:0 16px 14px;font-style:italic}
+
+/* Modal detail content (hidden in card, shown in modal) */
+.ccard-detail-src{display:none}
+.modal-sec{margin-bottom:22px}
+.modal-sec:last-child{margin-bottom:0}
+.modal-sec h4{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.07em;color:var(--t3);font-family:'DM Mono',monospace;margin-bottom:10px}
+.modal-sec .acc-body{display:block;padding:0;font-size:13px;line-height:1.65}
+.modal-sec .acc-body p,.modal-sec .acc-body div{font-size:13px;line-height:1.65;color:var(--t2)}
+.modal-tnote{background:#fffbf0;border:1px solid #f0d090;border-radius:8px;padding:14px 16px}
+.modal-tnote .tn-label{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:#7a5500;margin-bottom:6px}
+.modal-tnote .tn-text{font-size:13px;color:#7a5500;line-height:1.65}
+
+/* Modal shell */
+.rm-overlay{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:500;display:none;align-items:flex-end;justify-content:center;padding:0}
+.rm-overlay.open{display:flex}
+.rm-drawer{background:var(--surf);border-radius:18px 18px 0 0;width:100%;max-width:720px;max-height:92vh;overflow-y:auto;box-shadow:0 -8px 40px rgba(0,0,0,.15);animation:rmSlideUp .25s ease}
+@keyframes rmSlideUp{from{transform:translateY(100%)}to{transform:translateY(0)}}
+@media(min-width:700px){
+  .rm-overlay{align-items:center;padding:24px}
+  .rm-drawer{border-radius:18px;max-height:88vh;animation:rmFadeIn .2s ease}
+  @keyframes rmFadeIn{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:scale(1)}}
+}
+.rm-handle{width:36px;height:4px;background:var(--bdr2);border-radius:2px;margin:12px auto 0}
+.rm-header{padding:16px 24px 0;position:sticky;top:0;background:var(--surf);z-index:2}
+.rm-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:6px}
+.rm-title{font-size:20px;font-weight:600;line-height:1.3;flex:1;letter-spacing:-.02em}
+.rm-close{width:30px;height:30px;border:1px solid var(--bdr2);border-radius:50%;background:var(--surf2);cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--t3);flex-shrink:0;font-size:18px;line-height:1}
+.rm-code{font-family:'DM Mono',monospace;font-size:11px;color:var(--t3);margin-bottom:10px}
+.rm-tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.rm-body{padding:8px 24px 32px;font-size:13px;line-height:1.65;color:var(--t2)}
+.rm-sep{height:1px;background:var(--bdr);margin:0 24px 16px}
+
+/* Accordion content styles (used inside modal) */
+.acc-body ul{padding-left:14px;margin-top:6px}
+.acc-body li{margin-bottom:3px}
+.acc-body .week{display:flex;gap:8px;padding:4px 0;border-bottom:1px solid var(--bdr)}
+.acc-body .week:last-child{border:none}
+.acc-body .wn{font-family:'DM Mono',monospace;font-size:10px;color:var(--t3);min-width:45px;padding-top:1px;flex-shrink:0}
+.acc-body .wc{font-size:12px;color:var(--t2)}
+.prereq-row{display:flex;gap:8px;align-items:flex-start;padding:4px 0}
+.pdot{width:6px;height:6px;border-radius:50%;flex-shrink:0;margin-top:5px}
+.pdot-req{background:var(--must)}
+.pdot-rec{background:var(--s1)}
+.pdot-nice{background:var(--s2)}
+.pbadge{font-size:9px;padding:1px 5px;border-radius:3px;margin-left:4px;font-weight:500}
+.pb-req{background:var(--mustbg);color:var(--must)}
+.pb-rec{background:var(--s1bg);color:var(--s1)}
+.pb-nice{background:var(--s2bg);color:var(--s2)}
+
+/* PRE-COLLEGE SKILLS */
+.skill-block{background:var(--surf);border:1px solid var(--bdr);border-radius:10px;padding:14px 16px;box-shadow:var(--sh)}
+.sb-title{font-size:13px;font-weight:600;color:var(--text);margin-bottom:4px;display:flex;align-items:center;gap:7px}
+.sb-icon{font-size:16px}
+.sb-status{font-size:10px;padding:2px 7px;border-radius:10px;font-weight:500}
+.status-have{background:var(--s1bg);color:var(--s1)}
+.status-partial{background:#fff3e0;color:#8b4400}
+.status-need{background:var(--mustbg);color:var(--must)}
+.sb-desc{font-size:12px;color:var(--t2);line-height:1.6;margin-bottom:8px}
+.sb-resources{font-size:11px;color:var(--t3);font-style:italic}
+.sb-resources a{color:var(--s2);text-decoration:none}
+
+/* DISSERTATION */
+.diss-phase{background:var(--surf);border:1px solid var(--disbdr);border-radius:10px;padding:16px 18px;margin-bottom:12px}
+.dp-title{font-size:14px;font-weight:600;color:var(--diss);margin-bottom:6px}
+.dp-content{font-size:12px;color:var(--t2);line-height:1.65}
+
+/* SIDE TASKS */
+.side-card{background:var(--sidebg);border:1px solid var(--sidebdr);border-radius:8px;padding:12px 14px}
+.sc-title{font-size:12px;font-weight:600;color:var(--side);margin-bottom:4px;display:flex;align-items:center;gap:6px}
+.sc-body{font-size:11px;color:var(--side);line-height:1.6;opacity:.85}
+.sc-time{font-size:10px;font-family:'DM Mono',monospace;color:var(--side);opacity:.6;margin-top:4px}
+
+/* TARUN NOTE */
+.tnote{background:#fffbf0;border:1px solid #f0d090;border-radius:8px;padding:12px 14px;margin-top:14px}
+.tn-label{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:#7a5500;margin-bottom:4px}
+.tn-text{font-size:12px;color:#7a5500;line-height:1.65}
+
+/* TIMELINE */
+.timeline{display:flex;gap:0;margin-bottom:20px;border:1px solid var(--bdr);border-radius:10px;overflow:hidden}
+.tl-item{flex:1;padding:10px 12px;text-align:center;border-right:1px solid var(--bdr)}
+.tl-item:last-child{border-right:none}
+.tl-phase{font-size:10px;color:var(--t3);font-family:'DM Mono',monospace;margin-bottom:2px}
+.tl-label{font-size:11px;font-weight:500;color:var(--text)}
+.tl-item.now{background:var(--s1bg)}
+</style>
+</head>
+<body>
+
+<div class="hdr">
+  <div class="hdr-row"><h1>Embodied AI Roadmap</h1></div>
+  <div class="hdr-desc">Your full path from pre-college prep through dissertation — semester by semester, with course deep-dives and supervisor strategy</div>
+  <div class="phase-nav">
+    <button class="pnav p0 on" onclick="showPhase(0,this)">0 · Pre-college prep</button>
+    <button class="pnav p1" onclick="showPhase(1,this)">1 · Semester 1</button>
+    <button class="pnav p2" onclick="showPhase(2,this)">2 · Semester 2</button>
+    <button class="pnav p3" onclick="showPhase(3,this)">3 · Dissertation</button>
+  </div>
+</div>
+
+<!-- PHASE 0: PRE-COLLEGE -->
+<div class="phase p0 on" id="ph0">
+  <div class="ph p0">
+    <div class="ph-icon">🏗️</div>
+    <div>
+      <div class="ph-title" style="color:var(--pre)">Phase 0 — Pre-Edinburgh Preparation</div>
+      <div class="ph-sub" style="color:var(--pre)">Close the gaps before you arrive so Semester 1 doesn't kill you</div>
+      <div class="ph-timing">Now → September 2026 · ~4 months · ~5–8 hrs/week alongside Adobe</div>
+    </div>
+  </div>
+
+  <div class="timeline">
+    <div class="tl-item now"><div class="tl-phase">NOW</div><div class="tl-label">You are here</div></div>
+    <div class="tl-item"><div class="tl-phase">May–Jun</div><div class="tl-label">Maths refresh</div></div>
+    <div class="tl-item"><div class="tl-phase">Jul–Aug</div><div class="tl-label">ML + ROS2</div></div>
+    <div class="tl-item"><div class="tl-phase">Sept</div><div class="tl-label">Arrive ready</div></div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-hdr"><div class="dot" style="background:var(--must)"></div>Foundations you must revise/build</div>
+    <div class="grid">
+
+      <div class="skill-block">
+        <div class="sb-title"><span class="sb-icon">∑</span>Linear Algebra <span class="sb-status status-partial">Partial — IIT covered basics</span></div>
+        <div class="sb-desc">PMR and ANLP both use this heavily. You need to be comfortable with: matrix multiplication, eigendecomposition, SVD, dot products, vector spaces, and why they matter geometrically. Your IIT Linear Algebra course gives you the foundation but you probably haven't used it in a year+.</div>
+        <div class="sb-resources">3Blue1Brown Essence of Linear Algebra (YouTube, free, 15 videos, ~5hrs) → then do exercises from Gilbert Strang's MIT OCW. Target: be able to derive a matrix inverse from scratch and explain what an eigenvector is intuitively.</div>
+      </div>
+
+      <div class="skill-block">
+        <div class="sb-title"><span class="sb-icon">P(x)</span>Probability Theory <span class="sb-status status-partial">Partial — need deeper Bayesian</span></div>
+        <div class="sb-desc">PMR is 100% probability. You need: Bayes theorem (you know this), conditional independence, marginalisation, expectations, multivariate Gaussians, entropy, KL divergence. The ANLP course explicitly states "previous knowledge of probability theory is helpful but not required — but you WILL need to devote extra effort." Don't be in that bucket.</div>
+        <div class="sb-resources">Read chapters 1-3 of Bishop's PRML (Pattern Recognition & ML) — free PDF online. Do the exercises. Focus especially on Bayesian inference and Gaussian distributions. ~15hrs total.</div>
+      </div>
+
+      <div class="skill-block">
+        <div class="sb-title"><span class="sb-icon">∂</span>Calculus & Optimisation <span class="sb-status status-have">You have this — just revise</span></div>
+        <div class="sb-desc">Backpropagation is just the chain rule applied to computation graphs. You've used it but need to be able to derive it by hand. Key things: partial derivatives, Jacobians, gradient descent and its variants (SGD, Adam, momentum), convexity, Lagrange multipliers for constrained optimisation.</div>
+        <div class="sb-resources">ANLP maths tutorials (free, linked from opencourse.inf.ed.ac.uk/anlp/required-background). Do these first — they're specifically written for this course. 2–3hrs.</div>
+      </div>
+
+      <div class="skill-block">
+        <div class="sb-title"><span class="sb-icon">🐍</span>Python at Research Level <span class="sb-status status-have">Solid — but sharpen ML patterns</span></div>
+        <div class="sb-desc">You know Python. What you need to sharpen: writing clean PyTorch training loops from scratch (not just fine-tuning scripts), custom dataset classes, proper experiment logging with W&B, and debugging GPU memory issues. ANLP and PMR both assume fluent Python + numpy.</div>
+        <div class="sb-resources">Write one end-to-end training loop from scratch (MNIST is fine) with: custom Dataset, DataLoader, training loop, validation, W&B logging, model checkpointing. Do it without copying a tutorial. ~8hrs.</div>
+      </div>
+
+      <div class="skill-block">
+        <div class="sb-title"><span class="sb-icon">🤖</span>Transformer Architecture <span class="sb-status status-partial">Used it — now understand it deeply</span></div>
+        <div class="sb-desc">You've used transformers (BLIP-2, LoRA fine-tuning). But for ANLP and ATNLP you need to understand: scaled dot-product attention from the math, positional encodings (learned vs sinusoidal), why layer norm goes where it does, how tokenisation affects everything. "Attention is All You Need" paper should be readable by you.</div>
+        <div class="sb-resources">Andrej Karpathy's "Let's build GPT" video (YouTube, 2hrs) — implement a transformer from scratch. Then read the original Vaswani et al. 2017 paper. Then Andrej's nanoGPT repo on GitHub. ~15hrs total, spread across 2 weekends.</div>
+      </div>
+
+      <div class="skill-block">
+        <div class="sb-title"><span class="sb-icon">🦾</span>ROS2 Basics <span class="sb-status status-need">Start now — not taught in MSc</span></div>
+        <div class="sb-desc">This is the most important self-study on this list. ROS2 is the universal operating system for robots — every robotics company uses it. It's not taught in your MSc courses. If you want to be credible to Wayve, Ocado, and the National Robotarium, you need to know it. The basics aren't hard — it's a pub/sub message passing system. You can learn enough to be dangerous in 2 weekends.</div>
+        <div class="sb-resources">Official ROS2 Humble tutorials (docs.ros.org) — do the "Beginner: CLI tools" and "Beginner: Client libraries" sections. Then build a publisher/subscriber node in Python. Optional: try a simple robot simulation in Gazebo. ~20hrs total. Start in July.</div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-hdr"><div class="dot" style="background:var(--side)"></div>Optional side projects to start before September</div>
+    <div class="grid-3">
+      <div class="side-card">
+        <div class="sc-title">📝 Write up NanoChat properly</div>
+        <div class="sc-body">Put the missing compression experiment in. Run it on 5 document lengths. Write it up in 4 pages. Post on Arxiv. Walk into Edinburgh with an Arxiv link. This alone changes how every supervisor conversation starts.</div>
+        <div class="sc-time">~4 weekends · Start June</div>
+      </div>
+      <div class="side-card">
+        <div class="sc-title">🎮 Build a tiny RL environment</div>
+        <div class="sc-body">Implement a simple grid-world agent using Q-learning from scratch in Python. No libraries. Then do the same with PyTorch + OpenAI Gym. This gives you RL intuition before the formal course.</div>
+        <div class="sc-time">~2 weekends · July</div>
+      </div>
+      <div class="side-card">
+        <div class="sc-title">👁️ Implement attention from scratch</div>
+        <div class="sc-body">Follow Karpathy's nanoGPT repo and build your own tiny transformer. Then add a simple image encoder (CNN) and make it multimodal. This is the practical version of what ANLP will teach theoretically.</div>
+        <div class="sc-time">~3 weekends · August</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PHASE 1: SEMESTER 1 -->
+<div class="phase p1" id="ph1">
+  <div class="ph p1">
+    <div class="ph-icon">📚</div>
+    <div>
+      <div class="ph-title" style="color:var(--s1)">Phase 1 — Semester 1</div>
+      <div class="ph-sub" style="color:var(--s1)">September → December 2026 · Build the foundations that everything else rests on</div>
+      <div class="ph-timing">50 elective credits + 10cr IRR = 60 credits total · Dec exam diet</div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-hdr"><div class="dot" style="background:var(--must)"></div>Core courses (50 elective credits)</div>
+    <div class="grid">
+
+      <!-- PMR -->
+      <div class="ccard">
+        <div class="ccard-top">
+          <div class="ct-row">
+            <div class="ct-name">Probabilistic Modelling and Reasoning</div>
+            <span class="ct-badge badge-core">Must take</span>
+          </div>
+          <div class="ct-code">INFR11134 · 20 credits · Sem 1 · Michael Gutmann</div>
+          <div class="ct-meta">
+            <span class="meta-tag s1">Semester 1</span>
+            <span class="meta-tag hard">Hard</span>
+            <span class="meta-tag">25% quizzes / 75% exam</span>
+          </div>
+        </div>
+        <div class="acc-item">
+          <button class="acc-btn" onclick="toggle(this)">What this course actually covers <span class="arr">▼</span></button>
+          <div class="acc-body">
+            <p>Based on the 2025 course page, PMR covers five main topics:</p>
+            <div class="week"><div class="wn">Topic 1</div><div class="wc"><strong>Probabilistic Graphical Models</strong> — directed (Bayesian networks, DAGs) and undirected (Markov random fields). How to represent conditional independences graphically. D-separation. Quiz 1 covers this.</div></div>
+            <div class="week"><div class="wn">Topic 2</div><div class="wc"><strong>Exact Inference</strong> — variable elimination, belief propagation (sum-product algorithm), junction tree algorithm. How to compute marginals and conditionals exactly in a graphical model. Quiz 2 covers this.</div></div>
+            <div class="week"><div class="wn">Topic 3</div><div class="wc"><strong>Actions and Decision Making</strong> — decision networks, utility theory, optimal decision making under uncertainty. Foundations of how agents should choose actions.</div></div>
+            <div class="week"><div class="wn">Topic 4</div><div class="wc"><strong>Learning</strong> — EM algorithm, Factor Analysis, Independent Component Analysis, Intractable Likelihood Functions. How to fit probabilistic models to data. Quiz 3 covers this.</div></div>
+            <div class="week"><div class="wn">Topic 5</div><div class="wc"><strong>Approximate Inference</strong> — MCMC (Gibbs sampling, Metropolis-Hastings), Variational Inference (mean field, ELBO). What to do when exact inference is intractable — which is almost always.</div></div>
+            <p style="margin-top:8px">Textbook: Bayesian Reasoning and Machine Learning by David Barber (free PDF online).</p>
+          </div>
+        </div>
+        <div class="acc-item">
+          <button class="acc-btn" onclick="toggle(this)">Prerequisites — what you actually need <span class="arr">▼</span></button>
+          <div class="acc-body">
+            <div class="prereq-row"><div class="pdot pdot-req"></div><div>Linear algebra (matrix operations, eigenvalues, positive definite matrices) <span class="pbadge pb-req">Required</span></div></div>
+            <div class="prereq-row"><div class="pdot pdot-req"></div><div>Probability theory (Bayes theorem, conditional probability, expectations, Gaussian distributions) <span class="pbadge pb-req">Required</span></div></div>
+            <div class="prereq-row"><div class="pdot pdot-req"></div><div>Multivariate calculus (gradients, Jacobians, chain rule) <span class="pbadge pb-req">Required</span></div></div>
+            <div class="prereq-row"><div class="pdot pdot-rec"></div><div>Some prior ML experience (supervised learning basics) <span class="pbadge pb-rec">Recommended</span></div></div>
+            <div class="prereq-row"><div class="pdot pdot-nice"></div><div>Comfort with mathematical proofs and derivations <span class="pbadge pb-nice">Helpful</span></div></div>
+          </div>
+        </div>
+        <div class="acc-item">
+          <button class="acc-btn" onclick="toggle(this)">How hard is it? Student experience <span class="arr">▼</span></button>
+          <div class="acc-body">
+            <p><strong>Hard but manageable.</strong> The assessment is 3 timed quizzes (25%) + one final exam (75%). Quizzes are open-book but time-limited (60 mins each) — you need to have studied or you won't finish. Past students consistently say: the first two weeks feel fine, weeks 3-5 (graphical models + inference) get hard fast, and approximate inference (MCMC, variational) is the steepest part. The exam has past papers available — use them from week 6 onwards. The maths is dense but not impossible if you do the tutorials each week.</p>
+            <p style="margin-top:6px">Workload: ~10-12hrs/week including lectures, tutorials, and self-study. Heavy for a 20-credit course.</p>
+          </div>
+        </div>
+        <div class="acc-item">
+          <button class="acc-btn" onclick="toggle(this)">Why this matters for Embodied AI <span class="arr">▼</span></button>
+          <div class="acc-body">
+            <p>Everything in embodied AI is uncertain. Robot state estimation (where am I?) uses Bayesian filtering = Kalman filters = PMR topic 2+4. SLAM is a graphical model = PMR topic 1+2. VLM uncertainty quantification uses variational methods = PMR topic 5. When Wayve says "we need engineers who understand uncertainty" — this is what they mean. Also: DeepMind and Anthropic interview questions directly test Bayesian reasoning. This course is the single biggest theoretical gap in your current knowledge.</p>
+          </div>
+        </div>
+        <div class="tnote" style="margin:10px 16px 12px"><div class="tn-label">Tarun's game plan</div><div class="tn-text">Do the ANLP maths tutorials (free, linked from their website) before September — they cover linear algebra and probability. For PMR specifically, read Chapter 1-3 of Bishop's PRML in August before semester starts. The quiz structure (open-book, 60 mins) is actually forgiving if you've been doing the weekly tutorials. Don't skip tutorials — the exam is basically extended tutorial problems.</div></div>
+      </div>
+
+      <!-- ANLP -->
+      <div class="ccard">
+        <div class="ccard-top">
+          <div class="ct-row">
+            <div class="ct-name">Accelerated Natural Language Processing</div>
+            <span class="ct-badge badge-core">Must take</span>
+          </div>
+          <div class="ct-code">INFR11125 · 20 credits · Sem 1 · Edoardo Ponti + Sharon Goldwater</div>
+          <div class="ct-meta">
+            <span class="meta-tag s1">Semester 1</span>
+            <span class="meta-tag med">Medium-Hard</span>
+            <span class="meta-tag">30% coursework / 70% exam</span>
+          </div>
+        </div>
+        <div class="acc-item">
+          <button class="acc-btn" onclick="toggle(this)">What this course actually covers <span class="arr">▼</span></button>
+          <div class="acc-body">
+            <p><strong>Major update for 2025-26:</strong> Course is being significantly revised — less syntax/HMM/parsing, much more neural methods and modern NLP. Based on the official course page:</p>
+            <div class="week"><div class="wn">Phase 1</div><div class="wc">Text classification and generation with simple models. Statistical properties of language. Why NLP is different from other ML.</div></div>
+            <div class="week"><div class="wn">Phase 2</div><div class="wc">Word representations — word2vec, GloVe, contextual embeddings. Why distributed representations work.</div></div>
+            <div class="week"><div class="wn">Phase 3</div><div class="wc">Recurrent Neural Networks (LSTMs, GRUs) — sequence modelling, language modelling, text generation.</div></div>
+            <div class="week"><div class="wn">Phase 4</div><div class="wc"><strong>Transformers in depth</strong> — self-attention, multi-head attention, positional encodings, encoder/decoder architectures. This is the core of the course.</div></div>
+            <div class="week"><div class="wn">Phase 5</div><div class="wc">Pre-training and fine-tuning — BERT, GPT family. How LLMs are trained. Instruction tuning and RLHF introduction.</div></div>
+            <div class="week"><div class="wn">Phase 6</div><div class="wc">Evaluation, data collection, algorithmic bias, ethical considerations in NLP.</div></div>
+            <p style="margin-top:8px">ANLP is the <strong>required prerequisite</strong> for ATNLP in Semester 2. You cannot take ATNLP without it.</p>
+          </div>
+        </div>
+        <div class="acc-item">
+          <button class="acc-btn" onclick="toggle(this)">Prerequisites — what you actually need <span class="arr">▼</span></button>
+          <div class="acc-body">
+            <p>From the official "Should I Take This Course?" page:</p>
+            <div class="prereq-row"><div class="pdot pdot-req"></div><div>Python programming — fluent <span class="pbadge pb-req">Required</span></div></div>
+            <div class="prereq-row"><div class="pdot pdot-rec"></div><div>Probability theory — "helpful but not required, but you WILL need to devote extra effort without it" <span class="pbadge pb-rec">Strongly Recommended</span></div></div>
+            <div class="prereq-row"><div class="pdot pdot-req"></div><div>Vectors and matrices (understand + manipulate them) <span class="pbadge pb-req">Required</span></div></div>
+            <div class="prereq-row"><div class="pdot pdot-req"></div><div>Good English writing skills (for coursework writeups) <span class="pbadge pb-req">Required</span></div></div>
+            <div class="prereq-row"><div class="pdot pdot-nice"></div><div>Prior NLP experience — explicitly NOT required, course replaces it <span class="pbadge pb-nice">Not needed</span></div></div>
+            <p style="margin-top:6px">Important: Ponti explicitly says practical NLP experience (Coursera, building LLM apps) is NOT sufficient background for ATNLP — you must take ANLP properly.</p>
+          </div>
+        </div>
+        <div class="acc-item">
+          <button class="acc-btn" onclick="toggle(this)">How hard is it? Student experience <span class="arr">▼</span></button>
+          <div class="acc-body">
+            <p><strong>Medium-hard, very fast-paced.</strong> "Accelerated" is accurate — covers in 12 weeks what other universities do in a full year. The coursework pieces (30%) are substantial and involve real implementation. The December exam (70%) is tough — past papers on exam website. Students who struggle are usually those who didn't keep up with the weekly material. The transformer weeks are the hardest. Weekly tutorials are essential.</p>
+            <p style="margin-top:6px">Runs in parallel with PMR which also has a December exam — this is the heaviest period of the MSc. Workload: ~10hrs/week.</p>
+          </div>
+        </div>
+        <div class="acc-item">
+          <button class="acc-btn" onclick="toggle(this)">Why this matters for Embodied AI <span class="arr">▼</span></button>
+          <div class="acc-body">
+            <p>Vision-Language-Action models (what Wayve builds) are just vision encoders + language models + action heads. Understanding the language model component deeply — how attention works, how pre-training works, how fine-tuning changes the model — is the foundation of everything in your dissertation direction. Also: Ponti is your target dissertation supervisor. Taking his course is the relationship-building mechanism. He'll know your name and your ability before you email him about a dissertation.</p>
+          </div>
+        </div>
+        <div class="tnote" style="margin:10px 16px 12px"><div class="tn-label">Tarun's game plan</div><div class="tn-text">You've already used transformers heavily (BLIP-2, LoRA). This course gives you the formal understanding of WHY they work. Your advantage: the implementation parts of the coursework will be faster for you than for classmates starting from scratch. Use that time advantage to go deeper on the theory. Attend Ponti's office hours at least once in the first 3 weeks — introduce yourself, mention NanoChat, ask a specific question about the paper it's based on. That's how you get on his radar.</div></div>
+      </div>
+
+      <!-- IVC -->
+      <div class="ccard">
+        <div class="ccard-top">
+          <div class="ct-row">
+            <div class="ct-name">Image and Vision Computing</div>
+            <span class="ct-badge badge-core">Must take</span>
+          </div>
+          <div class="ct-code">INFR11140 · 10 credits · Sem 1</div>
+          <div class="ct-meta">
+            <span class="meta-tag s1">Semester 1</span>
+            <span class="meta-tag easy">Manageable</span>
+            <span class="meta-tag">10 credits — lighter load</span>
+          </div>
+        </div>
+        <div class="acc-item">
+          <button class="acc-btn" onclick="toggle(this)">What this course actually covers <span class="arr">▼</span></button>
+          <div class="acc-body">
+            <div class="week"><div class="wn">Part 1</div><div class="wc">Image formation — how cameras work, perspective projection, pinhole model, lens distortion. The physics of vision.</div></div>
+            <div class="week"><div class="wn">Part 2</div><div class="wc">Image filtering — convolutions, Gaussian blur, edge detection (Sobel, Canny), frequency domain filtering (Fourier transform for images).</div></div>
+            <div class="week"><div class="wn">Part 3</div><div class="wc">Feature detection and description — Harris corners, SIFT, HOG descriptors. Classical feature matching.</div></div>
+            <div class="week"><div class="wn">Part 4</div><div class="wc">Image segmentation — thresholding, region growing, graph-cut methods, basic semantic segmentation.</div></div>
+            <div class="week"><div class="wn">Part 5</div><div class="wc">Object recognition — from classical (bag-of-words) to CNN-based recognition. Why deep learning won vision.</div></div>
+            <div class="week"><div class="wn">Part 6</div><div class="wc">CNN architectures — LeNet, AlexNet, VGG, ResNet, vision transformers (ViT). What made each one better.</div></div>
+            <div class="week"><div class="wn">Part 7</div><div class="wc">3D vision basics — stereo vision, depth estimation, intro to point clouds.</div></div>
+          </div>
+        </div>
+        <div class="acc-item">
+          <button class="acc-btn" onclick="toggle(this)">Prerequisites <span class="arr">▼</span></button>
+          <div class="acc-body">
+            <div class="prereq-row"><div class="pdot pdot-req"></div><div>Linear algebra (matrix ops, transforms) <span class="pbadge pb-req">Required</span></div></div>
+            <div class="prereq-row"><div class="pdot pdot-req"></div><div>Basic calculus <span class="pbadge pb-req">Required</span></div></div>
+            <div class="prereq-row"><div class="pdot pdot-rec"></div><div>Python / numpy <span class="pbadge pb-rec">Recommended</span></div></div>
+            <p style="margin-top:6px">Lower math bar than PMR or ANLP — more accessible as a third Sem 1 course alongside the heavy two.</p>
+          </div>
+        </div>
+        <div class="acc-item">
+          <button class="acc-btn" onclick="toggle(this)">Why this matters for Embodied AI <span class="arr">▼</span></button>
+          <div class="acc-body">
+            <p>You used BLIP-2 as a vision encoder without fully understanding what a CNN feature extractor computes, why convolutions detect edges, or how depth estimation works. This course fills that gap. For robotics specifically: object detection in robot perception, depth from stereo cameras, and feature matching for visual odometry all come from this material. It also makes you a better multimodal ML engineer — you'll understand what visual tokens actually encode.</p>
+          </div>
+        </div>
+        <div class="tnote" style="margin:10px 16px 12px"><div class="tn-label">Tarun's game plan</div><div class="tn-text">10 credits alongside PMR (20cr) and ANLP (20cr) = exactly 50cr. IVC is the lighter course — it's your breathing room in Sem 1. Don't slack on it but don't over-invest either. The CNNs and ViT sections will feel familiar from your projects — use the earlier classical vision sections (Canny edges, SIFT, stereo) to fill in the mathematical foundations you've been missing.</div></div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-hdr"><div class="dot" style="background:var(--side)"></div>Compulsory: Informatics Research Review (IRR) — 10 credits</div>
+    <div class="ccard">
+      <div class="ccard-top">
+        <div class="ct-row">
+          <div class="ct-name">Informatics Research Review</div>
+          <span class="ct-badge" style="background:#f5edf8;color:#5a1a7a;border:1px solid #d8b8e8">Compulsory</span>
+        </div>
+        <div class="ct-code">INFR11136 · 10 credits · Sem 1 · 100% coursework</div>
+        <div class="ct-meta"><span class="meta-tag s1">Semester 1</span><span class="meta-tag easy">Use this strategically</span></div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-btn" onclick="toggle(this)">What it is and how to use it well <span class="arr">▼</span></button>
+        <div class="acc-body">
+          <p>The IRR is a literature review on a topic of your choice. You write ~3,000-5,000 words synthesising 15-20 papers, present it, and get feedback. Most students treat it as a box to tick. You should treat it as the first step of your dissertation.</p>
+          <p style="margin-top:6px"><strong>What to write your IRR on:</strong> Vision-Language-Action models for embodied AI — specifically the progression from BLIP-2 to LLaVA to RT-2 to OpenVLA. This forces you to read every paper in your dissertation direction systematically, gives you a supervisor meeting excuse ("I'm writing my IRR on this and wanted your input"), and means your dissertation proposal in Sem 2 is already 80% written.</p>
+          <p style="margin-top:6px"><strong>Email Ponti in week 1</strong> saying you're writing your IRR on efficient VLA models and asking if he'd be willing to have a brief meeting. This is the most natural possible opening for a supervisor relationship.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-hdr"><div class="dot" style="background:var(--side)"></div>Semester 1 side prep (outside coursework — 2–3hrs/week)</div>
+    <div class="grid-3">
+      <div class="side-card">
+        <div class="sc-title">🦾 ROS2 continuation</div>
+        <div class="sc-body">If you started in August, continue building. Write a simple robot simulation publisher in ROS2. Join the Edinburgh Robotics Society — attend their events and workshops from week 1.</div>
+        <div class="sc-time">~2hrs/week · ongoing</div>
+      </div>
+      <div class="side-card">
+        <div class="sc-title">📄 Read VLA papers weekly</div>
+        <div class="sc-body">1 paper/week from the VLA literature: RT-1, RT-2, OpenVLA, SayCan, PaLM-E, Octo. Keep a reading log. This feeds your IRR and puts you ahead of your cohort intellectually.</div>
+        <div class="sc-time">~1hr/week · track on Notion</div>
+      </div>
+      <div class="side-card">
+        <div class="sc-title">💼 Apply: DeepMind Student Researcher</div>
+        <div class="sc-body">Applications open October. Apply immediately. Your NanoChat project + Lumi production deployment + IIT CS = competitive profile. Prepare a 1-page research statement in September.</div>
+        <div class="sc-time">Apply by end of October</div>
+      </div>
+    </div>
+    <div class="tnote" style="margin-top:12px"><div class="tn-label">Sem 1 honest warning</div><div class="tn-text">PMR + ANLP simultaneously in December exam diet is the hardest stretch of the MSc. Both are 20-credit courses with heavy exams in December. Plan from week 6 onwards to be in revision mode for both — past papers are your best friend. IVC is the relief valve. The first 5 weeks feel manageable. Weeks 6-11 are where people get overwhelmed. Start PMR tutorials from week 1, not week 5.</div></div>
+  </div>
+</div>
+
+<!-- PHASE 2: SEMESTER 2 -->
+<div class="phase p2" id="ph2">
+  <div class="ph p2">
+    <div class="ph-icon">🚀</div>
+    <div>
+      <div class="ph-title" style="color:var(--s2)">Phase 2 — Semester 2</div>
+      <div class="ph-sub" style="color:var(--s2)">January → May 2027 · Go deep on the frontier. This is where the job differentiation happens.</div>
+      <div class="ph-timing">50 elective credits + 10cr IPP = 60 credits total · April/May exam diet</div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-hdr"><div class="dot" style="background:var(--must)"></div>Core courses (50 elective credits)</div>
+    <div class="grid">
+
+      <!-- ATNLP -->
+      <div class="ccard">
+        <div class="ccard-top">
+          <div class="ct-row">
+            <div class="ct-name">Advanced Topics in NLP</div>
+            <span class="ct-badge badge-core">Must take</span>
+          </div>
+          <div class="ct-code">INFR11287 · 20 credits · Sem 2 · Birch-Mayne, Suglia, Cohen</div>
+          <div class="ct-meta">
+            <span class="meta-tag s2">Semester 2</span>
+            <span class="meta-tag hard">Hard</span>
+            <span class="meta-tag">30% coursework / 70% exam</span>
+          </div>
+        </div>
+        <div class="acc-item">
+          <button class="acc-btn" onclick="toggle(this)">What this course actually covers — full schedule <span class="arr">▼</span></button>
+          <div class="acc-body">
+            <p>Based on the official 2025-26 course schedule (opencourse.inf.ed.ac.uk/atnlp):</p>
+            <div class="week"><div class="wn">Week 1</div><div class="wc">Introduction + Machine Translation + Summarisation</div></div>
+            <div class="week"><div class="wn">Week 2</div><div class="wc">Question Answering + Data (quality, collection, datasets for LLMs). Guest: John Quinn on LLMs in low-resource settings</div></div>
+            <div class="week"><div class="wn">Week 3</div><div class="wc"><strong>Evaluation</strong> + <strong>Parameter-Efficient Fine-Tuning (LoRA, adapters, prefix tuning)</strong>. Guest: Ponti on Dynamic Sparsity / Sparse MoE</div></div>
+            <div class="week"><div class="wn">Week 4</div><div class="wc"><strong>Knowledge Distillation</strong> + <strong>Long-Context Modelling</strong> (RoPE, ALiBi, sliding window). Guest: Titov on RLHF failure modes</div></div>
+            <div class="week"><div class="wn">Week 5</div><div class="wc"><strong>Reasoning</strong> (chain-of-thought, tool use) + <strong>RAG</strong> + Multilingual LLMs</div></div>
+            <div class="week"><div class="wn">Week 6</div><div class="wc"><strong>Mechanistic Interpretability</strong> + LLMs as formal machines. Guest: Malkin on Diffusion models for NLP</div></div>
+            <div class="week"><div class="wn">Week 7</div><div class="wc">Syntax and Parsing + <strong>Safety and Security</strong>. Guest: Minervini on Explainability</div></div>
+            <div class="week"><div class="wn">Week 8</div><div class="wc"><strong>Ethics</strong>. Guests: Talat on Bias, Allaway on Fact Checking</div></div>
+            <div class="week"><div class="wn">Week 9</div><div class="wc"><strong>Multimodal Models 1 + 2</strong> — VLMs, vision-language grounding, multimodal generation. Alessandro Suglia leads this. Guest: Jeff Dalton</div></div>
+            <div class="week"><div class="wn">Week 10</div><div class="wc"><strong>Agents 1 + 2</strong> — tool-using agents, agentic loops, embodied agents. Exam prep.</div></div>
+            <p style="margin-top:8px"><strong>Week 9 (Multimodal) and Week 10 (Agents) are the two most directly relevant weeks for your Embodied AI direction.</strong> Suglia leads Week 9 — this is your connection to get dissertation supervision.</p>
+          </div>
+        </div>
+        <div class="acc-item">
+          <button class="acc-btn" onclick="toggle(this)">Prerequisites <span class="arr">▼</span></button>
+          <div class="acc-body">
+            <div class="prereq-row"><div class="pdot pdot-req"></div><div>ANLP (Sem 1) — <strong>mandatory prerequisite</strong>, will not be waived <span class="pbadge pb-req">Required</span></div></div>
+            <div class="prereq-row"><div class="pdot pdot-req"></div><div>Transformer architecture fluency — understand attention at the math level <span class="pbadge pb-req">Required</span></div></div>
+            <div class="prereq-row"><div class="pdot pdot-rec"></div><div>Experience implementing or fine-tuning LLMs (you have this via Lumi/NanoChat) <span class="pbadge pb-rec">Recommended</span></div></div>
+            <p style="margin-top:6px">Course explicitly says: "if you failed or borderline passed ANLP, do not take ATNLP." Performance in ANLP predicts success here.</p>
+          </div>
+        </div>
+        <div class="acc-item">
+          <button class="acc-btn" onclick="toggle(this)">Why this matters for Embodied AI <span class="arr">▼</span></button>
+          <div class="acc-body">
+            <p>Week 9 (Multimodal Models) and Week 10 (Agents) are literally what Wayve, Physical Intelligence, and every frontier embodied AI company build. LoRA/PEFT (Week 3) is how you efficiently adapt VLMs to robot tasks. Long-context modelling (Week 4) is relevant to processing robot observation histories. RAG (Week 5) connects to retrieval in robot memory systems. And Alessandro Suglia — who leads Week 9 — does vision-language grounding research. Talk to him in Week 9 about your dissertation.</p>
+          </div>
+        </div>
+        <div class="tnote" style="margin:10px 16px 12px"><div class="tn-label">Tarun's game plan</div><div class="tn-text">Approach Alessandro Suglia after the Week 9 lecture. Say: "I've been working on a project that uses BLIP-2 + projection layers for context compression in small LLMs — I'm interested in extending it toward embodied agents for my dissertation. Would you have time to discuss?" That's it. He's a guest lecturer who works at the intersection of VLMs and grounding — exactly where you want to go. The ATNLP coursework is the highest-stakes work of your MSc — it's 30% of the grade and likely involves implementing and evaluating LLM techniques. Take it seriously.</div></div>
+      </div>
+
+      <!-- MLS -->
+      <div class="ccard">
+        <div class="ccard-top">
+          <div class="ct-row">
+            <div class="ct-name">Machine Learning Systems</div>
+            <span class="ct-badge badge-core">Must take</span>
+          </div>
+          <div class="ct-code">INFR11269 · 20 credits · Sem 2 · Luo Mai + Yang Cao</div>
+          <div class="ct-meta">
+            <span class="meta-tag s2">Semester 2</span>
+            <span class="meta-tag med">Medium</span>
+            <span class="meta-tag">100% coursework — no exam</span>
+          </div>
+        </div>
+        <div class="acc-item">
+          <button class="acc-btn" onclick="toggle(this)">What this course actually covers <span class="arr">▼</span></button>
+          <div class="acc-body">
+            <p>From Luo Mai's course page and open-source GitHub repo (ed-aisys/edin-mls-25-spring). The course introduces design of ML systems for large-scale AI infrastructure:</p>
+            <div class="week"><div class="wn">Block 1</div><div class="wc"><strong>Data systems</strong> — large-scale data retrieval, data pipelines, feature stores, data versioning. How ML systems handle data at scale.</div></div>
+            <div class="week"><div class="wn">Block 2</div><div class="wc"><strong>Training systems</strong> — data parallelism, model parallelism, pipeline parallelism. Gradient compression and communication. Memory-efficient training (gradient checkpointing, mixed precision, ZeRO).</div></div>
+            <div class="week"><div class="wn">Block 3</div><div class="wc"><strong>Inference systems</strong> — model serving, batching strategies, KV cache management, speculative decoding, quantisation (INT4/INT8), pruning. How to make models fast at test time.</div></div>
+            <div class="week"><div class="wn">Block 4</div><div class="wc"><strong>On-device and edge deployment</strong> — ML compilers (XLA, TVM, MLIR), hardware-aware optimisation, mobile deployment. This is directly what you did with Lumi — now understand it properly.</div></div>
+            <div class="week"><div class="wn">Coursework</div><div class="wc">Two open-source tasks (GitHub: ed-aisys/edin-mls-25-spring). Based on 2025 repo: Task 1 and Task 2 are practical implementation projects. 100% of grade — no exam.</div></div>
+            <p style="margin-top:8px">Luo Mai co-wrote an open-source textbook: "Machine Learning Systems: Design and Implementation" — free and available online. Read it alongside the course.</p>
+          </div>
+        </div>
+        <div class="acc-item">
+          <button class="acc-btn" onclick="toggle(this)">Prerequisites <span class="arr">▼</span></button>
+          <div class="acc-body">
+            <div class="prereq-row"><div class="pdot pdot-req"></div><div>ML fundamentals — how training works, gradient descent, neural networks <span class="pbadge pb-req">Required</span></div></div>
+            <div class="prereq-row"><div class="pdot pdot-req"></div><div>Python proficiency — systems-level Python (profiling, async, memory management) <span class="pbadge pb-req">Required</span></div></div>
+            <div class="prereq-row"><div class="pdot pdot-rec"></div><div>Basic OS/computer architecture knowledge (you have this from IIT CS) <span class="pbadge pb-rec">Recommended</span></div></div>
+            <div class="prereq-row"><div class="pdot pdot-nice"></div><div>CUDA / C++ experience — not required but helps for the implementation tasks <span class="pbadge pb-nice">Helpful</span></div></div>
+          </div>
+        </div>
+        <div class="acc-item">
+          <button class="acc-btn" onclick="toggle(this)">Why this matters for Embodied AI <span class="arr">▼</span></button>
+          <div class="acc-body">
+            <p>Real-time robot inference is a systems problem first. Wayve's cars need to run VLA models at 10Hz+ on embedded GPUs — that's speculative decoding, quantisation, and KV cache management (all MLS Block 3). Your Lumi app achieved &lt;100ms inference on Android — this course teaches you WHY that was hard and how to do it 10x better. Luo Mai's research (BitDecoding, WaferLLM) is directly about making LLMs fast on hardware — if you're doing a dissertation on efficient VLMs for embodied AI, he's a natural co-supervisor alongside Ponti. Also: 100% coursework means no exam — relief in an otherwise exam-heavy semester.</p>
+          </div>
+        </div>
+        <div class="tnote" style="margin:10px 16px 12px"><div class="tn-label">Tarun's game plan</div><div class="tn-text">The coursework tasks are open-sourced on GitHub — you can look at last year's tasks now to understand what kind of work is expected. Email Luo Mai in week 2 of Sem 2 — mention your Lumi on-device inference work (&lt;100ms on Android) and that you're interested in efficient VLM inference. He's a co-PI on a project with Ponti — if both are interested in your dissertation direction, you could have the strongest possible supervisory team for embodied AI at Edinburgh.</div></div>
+      </div>
+
+      <!-- RL -->
+      <div class="ccard">
+        <div class="ccard-top">
+          <div class="ct-row">
+            <div class="ct-name">Reinforcement Learning</div>
+            <span class="ct-badge badge-core">Must take</span>
+          </div>
+          <div class="ct-code">INFR11010 · 10 credits · Sem 2</div>
+          <div class="ct-meta">
+            <span class="meta-tag s2">Semester 2</span>
+            <span class="meta-tag med">Medium</span>
+            <span class="meta-tag">10 credits — fits perfectly</span>
+          </div>
+        </div>
+        <div class="acc-item">
+          <button class="acc-btn" onclick="toggle(this)">What this course actually covers <span class="arr">▼</span></button>
+          <div class="acc-body">
+            <div class="week"><div class="wn">Week 1-2</div><div class="wc"><strong>MDPs and Dynamic Programming</strong> — Markov Decision Processes, Bellman equations, value iteration, policy iteration. The mathematical foundation of RL.</div></div>
+            <div class="week"><div class="wn">Week 3-4</div><div class="wc"><strong>Monte Carlo and Temporal Difference</strong> — model-free RL, Q-learning, SARSA. Learning from experience without a model.</div></div>
+            <div class="week"><div class="wn">Week 5-6</div><div class="wc"><strong>Policy Gradient Methods</strong> — REINFORCE, actor-critic, advantage estimation. How to optimise policies directly.</div></div>
+            <div class="week"><div class="wn">Week 7-8</div><div class="wc"><strong>Deep RL</strong> — DQN, PPO, SAC. Combining neural networks with RL. How modern robot control works.</div></div>
+            <div class="week"><div class="wn">Week 9-10</div><div class="wc"><strong>Advanced topics</strong> — exploration strategies, multi-arm bandits, model-based RL, sim-to-real basics.</div></div>
+          </div>
+        </div>
+        <div class="acc-item">
+          <button class="acc-btn" onclick="toggle(this)">Prerequisites + Why it matters <span class="arr">▼</span></button>
+          <div class="acc-body">
+            <div class="prereq-row"><div class="pdot pdot-req"></div><div>Basic probability (Markov chains, conditional probability) <span class="pbadge pb-req">Required</span></div></div>
+            <div class="prereq-row"><div class="pdot pdot-rec"></div><div>PMR (Sem 1) — Bayesian decision making is directly connected to RL <span class="pbadge pb-rec">Strongly Recommended</span></div></div>
+            <p style="margin-top:8px"><strong>Why for Embodied AI:</strong> Robot control in simulation (Isaac Sim, MuJoCo) uses PPO and SAC. RLHF — used to align VLMs with human preferences — is preference-based RL. Understanding RL makes you able to contribute to training pipelines at companies like Wayve. At 10 credits it fits perfectly alongside ATNLP (20cr) + MLS (20cr) = exactly 50cr.</p>
+          </div>
+        </div>
+        <div class="tnote" style="margin:10px 16px 12px"><div class="tn-label">Tarun's game plan</div><div class="tn-text">The 10-credit format means this course moves fast and doesn't go as deep as a full 20-credit RL course. That's fine — your goal is RL literacy, not RL specialisation. Focus especially on PPO (used in RLHF) and the sim-to-real content. Implement a basic DQN agent on CartPole during the course — having working RL code is useful for dissertation work.</div></div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-hdr"><div class="dot" style="background:var(--side)"></div>Compulsory: Informatics Project Proposal (IPP) — 10 credits</div>
+    <div class="ccard">
+      <div class="ccard-top">
+        <div class="ct-row">
+          <div class="ct-name">Informatics Project Proposal</div>
+          <span class="ct-badge" style="background:#f5edf8;color:#5a1a7a;border:1px solid #d8b8e8">Compulsory</span>
+        </div>
+        <div class="ct-code">INFR11147 · 10 credits · Sem 2 · 100% coursework</div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-btn" onclick="toggle(this)">How to use the IPP strategically <span class="arr">▼</span></button>
+        <div class="acc-body">
+          <p>The IPP is where you formally propose your dissertation. By the time you write it in January-February, you should already have a supervisor agreed and a rough research direction. The IPP proposal should describe: the problem, related work (your IRR gives you this), proposed method, expected contribution, evaluation plan, and timeline.</p>
+          <p style="margin-top:6px"><strong>Proposed topic:</strong> "Efficient Vision-Language Models for Real-Time Embodied Decision Making" — specifically, can you use context compression (your NanoChat insight) to make VLA models fast enough for real robot control loops? This is a concrete, novel, feasible 60-credit project.</p>
+          <p style="margin-top:6px"><strong>Who to have as supervisor by IPP time:</strong> Ideally Ponti (primary) + Suglia or Luo Mai (secondary). Build those relationships in Sem 1 and early Sem 2 before January.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-hdr"><div class="dot" style="background:var(--side)"></div>Semester 2 side prep (2–3hrs/week)</div>
+    <div class="grid-3">
+      <div class="side-card">
+        <div class="sc-title">🤝 National Robotarium networking</div>
+        <div class="sc-body">Edinburgh has the National Robotarium next door. Attend their public events, seminars, and industry days. This is where you meet Ocado, CMR Surgical, and other companies. One introduction here is worth 20 LinkedIn cold messages.</div>
+        <div class="sc-time">1 event/month · track who you meet</div>
+      </div>
+      <div class="side-card">
+        <div class="sc-title">📦 Build a mini VLA toy project</div>
+        <div class="sc-body">Build a simple language-conditioned pick-and-place agent in PyBullet or Isaac Gym. Even a toy version shows you understand the full stack: vision input → language instruction → action output. This is dissertation prototype work.</div>
+        <div class="sc-time">~3hrs/week · start Feb</div>
+      </div>
+      <div class="side-card">
+        <div class="sc-title">💼 Start job applications</div>
+        <div class="sc-body">Apply to Ocado grad scheme (deadline usually Jan-March), National Robotarium research positions, and send speculative emails to Wayve's recruiting team with your project portfolio. Don't wait until you graduate.</div>
+        <div class="sc-time">Apply Jan-March · 2026</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PHASE 3: DISSERTATION -->
+<div class="phase p3" id="ph3">
+  <div class="ph p3">
+    <div class="ph-icon">🎓</div>
+    <div>
+      <div class="ph-title" style="color:var(--diss)">Phase 3 — MSc Dissertation</div>
+      <div class="ph-sub" style="color:var(--diss)">May → August 2027 · 60 credits · Your biggest career asset</div>
+      <div class="ph-timing">Block 5+ · Submission: August 2027 · The thing that gets you hired at Wayve</div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-hdr"><div class="dot" style="background:var(--diss)"></div>Proposed direction</div>
+    <div class="diss-phase">
+      <div class="dp-title">Core thesis: Efficient Vision-Language Models for Embodied AI</div>
+      <div class="dp-content">
+        <p>The central question: <strong>can you make VLA models fast enough for real-time robot control while preserving language-grounded reasoning ability?</strong> This connects your NanoChat context compression idea to a real embodied AI problem.</p>
+        <p style="margin-top:8px">Framing options (pick one by IPP time):</p>
+        <ul style="padding-left:16px;margin-top:6px">
+          <li style="margin-bottom:5px"><strong>Option A — Compression:</strong> Apply KV cache compression or visual token reduction (your NanoChat work) to a VLA model. Measure: does compressed VLA maintain task success rate while achieving real-time inference? Baseline: uncompressed OpenVLA or RT-2-style model.</li>
+          <li style="margin-bottom:5px"><strong>Option B — Efficient fine-tuning:</strong> Can you adapt a pretrained VLM to robot manipulation tasks using only LoRA (your Lumi work) without full fine-tuning? How does LoRA rank affect the quality of language-conditioned robot actions?</li>
+          <li style="margin-bottom:5px"><strong>Option C — Grounding:</strong> How well do different VLMs ground spatial language ("pick up the object to the left of the cup") in simulated environments? Which architectural choices matter? This is Alessandro Suglia's exact research area.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-hdr"><div class="dot" style="background:var(--diss)"></div>Month by month</div>
+    <div class="grid">
+      <div class="diss-phase">
+        <div class="dp-title">May — Setup and literature</div>
+        <div class="dp-content">Finalise supervisor. Set up simulation environment (Isaac Gym or PyBullet). Reproduce one baseline VLA model result. Write a 3-page expanded related work. Identify the exact experiment you'll run.</div>
+      </div>
+      <div class="diss-phase">
+        <div class="dp-title">June — Implementation</div>
+        <div class="dp-content">Build the main system. Run pilot experiments. Debug. Keep an experiment log from day one. Email supervisor weekly with 3 bullet points: what worked, what didn't, what's next. This is how research actually happens.</div>
+      </div>
+      <div class="diss-phase">
+        <div class="dp-title">July — Experiments + results</div>
+        <div class="dp-content">Run the full experiment set. Generate tables and figures. Write the methods and results sections. If results are interesting — even negative results properly explained — consider submitting to a NeurIPS or ICLR workshop (deadlines usually June-July).</div>
+      </div>
+      <div class="diss-phase">
+        <div class="dp-title">August — Writing + submission</div>
+        <div class="dp-content">Write introduction, conclusion, discussion. Edit for clarity. ~15,000 words total. Get supervisor feedback in week 1. Revise. Submit. This dissertation is your primary job application material — write it like someone will read it at Wayve (because they will if you send it to them).</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-hdr"><div class="dot" style="background:var(--diss)"></div>Target supervisors</div>
+    <div class="grid-3">
+      <div class="ccard">
+        <div class="ccard-top">
+          <div class="ct-row"><div class="ct-name">Edoardo Ponti</div><span class="ct-badge" style="background:var(--s1bg);color:var(--s1);border:1px solid var(--s1bdr)">Primary target</span></div>
+          <div class="ct-code">Efficient LLM inference · AToM project · Miniml.AI co-founder</div>
+        </div>
+        <div class="acc-item">
+          <button class="acc-btn" onclick="toggle(this)">Why him + how to approach <span class="arr">▼</span></button>
+          <div class="acc-body">
+            <p>His AToM project is literally about adaptive tokenisation and memory compression in foundation models — the mathematical framework for what you were doing in NanoChat. He co-founded Miniml.AI which means he cares about efficiency in production, not just benchmarks. He also teaches ANLP (your Sem 1 course), so by the time you ask him to supervise your dissertation, you'll have spent 12 weeks in his class.</p>
+            <p style="margin-top:6px"><strong>Email in week 1 of Sem 1:</strong> "I'm writing my IRR on efficient VLA models and would love 20 minutes to discuss whether this aligns with your current research directions." Don't mention dissertation yet. Let the relationship build naturally.</p>
+          </div>
+        </div>
+      </div>
+      <div class="ccard">
+        <div class="ccard-top">
+          <div class="ct-row"><div class="ct-name">Alessandro Suglia</div><span class="ct-badge" style="background:var(--s2bg);color:var(--s2);border:1px solid var(--s2bdr)">Strong secondary</span></div>
+          <div class="ct-code">Vision-language grounding · Embodied agents · ATNLP Week 9</div>
+        </div>
+        <div class="acc-item">
+          <button class="acc-btn" onclick="toggle(this)">Why him + how to approach <span class="arr">▼</span></button>
+          <div class="acc-body">
+            <p>Suglia works specifically on grounding language in visual perception for embodied agents — that's the VLA research direction. He lectures the multimodal week of ATNLP. His research is the most directly aligned with "language-conditioned robot action" of anyone at Edinburgh.</p>
+            <p style="margin-top:6px"><strong>Approach after ATNLP Week 9:</strong> Attend his lecture, ask a specific question during or after, then email: "I found your work on [specific paper] directly related to a project I've been working on — would you be open to a short meeting about potential dissertation directions?"</p>
+          </div>
+        </div>
+      </div>
+      <div class="ccard">
+        <div class="ccard-top">
+          <div class="ct-row"><div class="ct-name">Luo Mai</div><span class="ct-badge" style="background:#f5edf8;color:#5a1a7a;border:1px solid #d8b8e8">Systems co-supervisor</span></div>
+          <div class="ct-code">ML Systems · BitDecoding · WaferLLM · Inference optimization</div>
+        </div>
+        <div class="acc-item">
+          <button class="acc-btn" onclick="toggle(this)">Why him + how to approach <span class="arr">▼</span></button>
+          <div class="acc-body">
+            <p>If your dissertation involves making VLA models run faster on real hardware (which Option A does), you need someone who understands ML systems. Luo Mai is that person. He also co-publishes with Ponti — there's already a working relationship between them. A Ponti + Luo Mai supervisory pair for an efficient VLA dissertation is uniquely strong.</p>
+            <p style="margin-top:6px"><strong>Approach via MLS course in Sem 2:</strong> Do outstanding work on the MLS coursework. Then email: "Your work on BitDecoding is directly relevant to what I want to do in my dissertation on real-time VLA inference — could we discuss?"</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tnote" style="margin-top:4px">
+    <div class="tn-label">The big picture — what this all adds up to</div>
+    <div class="tn-text">You graduate in late 2027 with: an Edinburgh MSc in AI, coursework in the exact theoretical foundations companies test in interviews (PMR, ANLP), frontier knowledge in multimodal LLMs and ML systems, a dissertation on efficient VLA models, and potentially an Arxiv preprint. That profile — combined with IIT CS, Adobe production experience, Lumi (400+ users), and NanoChat — is a genuinely competitive application for Wayve ML Engineer roles, DeepMind Student Researcher positions, and any company working on physical AI. The Graduate Visa gives you 18 months post-graduation to land the right job without pressure. Start the application process in January of your dissertation year, not after you submit.</div>
+  </div>
+</div>
+
+<!-- Course / supervisor detail modal -->
+<div class="rm-overlay" id="rm-overlay" onclick="closeRmModal(event)">
+  <div class="rm-drawer" id="rm-drawer" onclick="event.stopPropagation()">
+    <div class="rm-handle"></div>
+    <div class="rm-header">
+      <div class="rm-top">
+        <div class="rm-title" id="rm-title">–</div>
+        <button class="rm-close" onclick="closeRmModal()" aria-label="Close">×</button>
+      </div>
+      <div class="rm-code" id="rm-code"></div>
+      <div class="rm-tags" id="rm-tags"></div>
+    </div>
+    <div class="rm-sep"></div>
+    <div class="rm-body" id="rm-body"></div>
+  </div>
+</div>
+
+<script>
+function showPhase(n, btn) {
+  document.querySelectorAll('.phase').forEach(p => p.classList.remove('on'));
+  document.querySelectorAll('.pnav').forEach(b => b.classList.remove('on'));
+  document.getElementById('ph' + n).classList.add('on');
+  btn.classList.add('on');
+  window.scrollTo({top: 0, behavior: 'smooth'});
+}
+
+function initClickableCards() {
+  document.querySelectorAll('.ccard').forEach(card => {
+    const accItems = card.querySelectorAll('.acc-item');
+    if (!accItems.length) return;
+
+    card.classList.add('ccard-clickable');
+
+    const detail = document.createElement('div');
+    detail.className = 'ccard-detail-src';
+
+    accItems.forEach(item => {
+      const btn = item.querySelector('.acc-btn');
+      const body = item.querySelector('.acc-body');
+      if (!btn || !body) return;
+      const title = btn.textContent.replace(/▼/g, '').trim();
+      const sec = document.createElement('div');
+      sec.className = 'modal-sec';
+      sec.innerHTML = `<h4>${title}</h4><div class="acc-body">${body.innerHTML}</div>`;
+      detail.appendChild(sec);
+    });
+
+    const tnote = card.querySelector('.tnote');
+    if (tnote) {
+      const sec = document.createElement('div');
+      sec.className = 'modal-sec modal-tnote';
+      sec.innerHTML = tnote.innerHTML;
+      detail.appendChild(sec);
+      tnote.remove();
+    }
+
+    accItems.forEach(item => item.remove());
+
+    const hint = document.createElement('div');
+    hint.className = 'card-hint';
+    hint.textContent = 'Click for full details →';
+
+    card.appendChild(detail);
+    card.appendChild(hint);
+    card.addEventListener('click', () => openRmModal(card));
+  });
+}
+
+function openRmModal(card) {
+  const top = card.querySelector('.ccard-top');
+  if (!top) return;
+
+  document.getElementById('rm-title').textContent = top.querySelector('.ct-name')?.textContent || '';
+  document.getElementById('rm-code').textContent = top.querySelector('.ct-code')?.textContent || '';
+
+  const tagsEl = document.getElementById('rm-tags');
+  tagsEl.innerHTML = '';
+  top.querySelectorAll('.meta-tag, .ct-badge').forEach(tag => {
+    const clone = tag.cloneNode(true);
+    tagsEl.appendChild(clone);
+  });
+
+  const detail = card.querySelector('.ccard-detail-src');
+  document.getElementById('rm-body').innerHTML = detail ? detail.innerHTML : '';
+
+  document.getElementById('rm-overlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+  document.getElementById('rm-drawer').scrollTop = 0;
+}
+
+function closeRmModal(e) {
+  if (e && e.target && e.target.id !== 'rm-overlay') return;
+  document.getElementById('rm-overlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') closeRmModal({ target: document.getElementById('rm-overlay') });
+});
+
+initClickableCards();
+</script>
+</body>
+</html>
