@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Embodied AI Learning OS curriculum topic",
+  "type": "object",
+  "required": ["id", "label", "category", "status", "why", "prerequisites", "msc", "embodied", "practice", "next", "project"],
+  "properties": {
+    "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+    "label": { "type": "string" },
+    "short": { "type": "string" },
+    "category": { "enum": ["math", "learning", "representation", "embodied", "systems"] },
+    "status": { "enum": ["practised", "partial", "next", "locked"] },
+    "why": { "type": "string" },
+    "prerequisites": { "type": "array", "items": { "type": "string" } },
+    "msc": { "type": "string" }, "embodied": { "type": "string" }, "practice": { "type": "string" }, "next": { "type": "string" }, "project": { "type": "string" },
+    "x": { "type": "number", "minimum": 0, "maximum": 100 }, "y": { "type": "number", "minimum": 0, "maximum": 100 }
+  },
+  "additionalProperties": false
+}
