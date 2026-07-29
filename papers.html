@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>LLM/VLM Inference Efficiency — Reading Sprint</title>
+<style>
+  body { font-family: -apple-system, Helvetica, Arial, sans-serif; max-width: 700px; margin: 40px auto; padding: 0 20px; line-height: 1.5; color: #222; }
+  h1 { font-size: 22px; }
+  h2 { font-size: 17px; margin-top: 36px; border-bottom: 1px solid #ccc; padding-bottom: 4px; }
+  p.note { color: #555; font-size: 14px; }
+  ol, ul { padding-left: 22px; }
+  li { margin-bottom: 10px; }
+  a { color: #1a5fb4; }
+  .desc { color: #444; font-size: 14px; }
+  code.block { display: block; background: #f4f4f4; padding: 10px; font-size: 13px; white-space: pre-wrap; margin: 8px 0; }
+  .verdict { background: #f7f7f0; padding: 14px; border-left: 3px solid #999; margin: 16px 0; }
+</style>
+</head>
+<body>
+
+<h1>LLM / VLM Inference Efficiency — Reading Sprint</h1>
+<p class="note">July 2026. Read in phases, not by jumping across tracks. Ten papers in the core sprint, five note-questions per paper.</p>
+
+<div class="verdict">
+<strong>Best intersection for you:</strong> System-aware multimodal inference efficiency — not just "can I prune more tokens" but "which visual computation can be removed, does it actually speed up the GPU, does the policy survive different tasks, can the budget adapt to the request." Combines your VLM pruning experience, Pareto/evolutionary search, real latency measurement, and Luo Mai's systems angle.
+</div>
+
+<h2>Phase 1 — Understand inference as a system</h2>
+<p class="note">Vocabulary: prefill vs decode, compute-bound vs memory-bound, continuous batching, KV-cache fragmentation, prefix reuse, throughput vs latency.</p>
+<ol>
+  <li><a href="https://arxiv.org/abs/2205.14135">FlashAttention</a> — Dao et al.<br><span class="desc">Fewer FLOPs ≠ faster execution — data movement between GPU memory levels is the real bottleneck. Tiles exact attention to reduce HBM traffic. Read this first, before everything else.</span></li>
+  <li><a href="https://www.usenix.org/conference/osdi22/presentation/yu">Orca</a> — Yu et al., OSDI 2022.<br><span class="desc">Introduced continuous/iteration-level batching.</span></li>
+  <li><a href="https://dl.acm.org/doi/10.1145/3600006.3613165">PagedAttention / vLLM</a> — Kwon et al., SOSP 2023.<br><span class="desc">Treats KV cache like OS virtual memory paging. 2-4x throughput gain.</span></li>
+  <li><a href="https://arxiv.org/abs/2308.16369">Sarathi-Serve</a> — Agrawal et al.<br><span class="desc">Chunked prefills piggybacked with decode requests, reduces scheduling stalls.</span></li>
+  <li><a href="https://lmsys.org/blog/2024-01-17-sglang/">SGLang / RadixAttention</a> — Zheng et al.<br><span class="desc">Prefix-caching via radix tree, alternative to paging.</span></li>
+  <li><a href="https://arxiv.org/abs/2211.17192">Fast Inference from Transformers via Speculative Decoding</a> — Leviathan et al.<br><span class="desc">Exact-distribution decoding, ~2-3x acceleration. (Not "SpecInfer" — that's a different, later paper.)</span></li>
+</ol>
+
+<h2>Phase 2 — Luo Mai's systems direction (your confirmed supervisor)</h2>
+<p class="note">Four different efficiency bottlenecks: model loading/migration, expert offloading, context reuse, low-bit KV execution.</p>
+<ul>
+  <li><a href="https://arxiv.org/abs/2401.14351">ServerlessLLM</a> — OSDI.<br><span class="desc">Checkpoint loading, live migration, startup-aware scheduling for serverless LLM inference.</span></li>
+  <li><a href="https://arxiv.org/abs/2401.14361">MoE-Infinity</a><br><span class="desc">Uses request-level expert activation traces to prefetch/cache experts — large improvements over prior offloading systems.</span></li>
+  <li>ContextPilot — MLSys 2026.<br><span class="desc">Fast long-context inference via context reuse. Confirmed 2026 publication from Luo Mai's group.</span></li>
+  <li><a href="https://2026.hpca-conf.org/details/hpca-2026-main-conference/92/BitDecoding-Unlocking-Tensor-Cores-for-Long-Context-LLMs-with-Low-Bit-KV-Cache">BitDecoding</a> — HPCA 2026.<br><span class="desc">Makes low-bit KV caches actually run efficiently on Tensor Cores, not just reduce theoretical memory.</span></li>
+</ul>
+
+<h2>Phase 3 — Stay connected to your own VLM work</h2>
+<ul>
+  <li><a href="https://arxiv.org/abs/2410.04417">SparseVLM</a> — Zhang et al., ICML 2025.<br><span class="desc">Text-guided, training-free token pruning, adaptive sparsification by layer, token recycling. Read right after your own work — good bridge paper.</span></li>
+  <li><a href="https://arxiv.org/pdf/2412.01818">[CLS] Attention Is All You Need for Training-Free Visual Token Pruning</a><br><span class="desc">Training-free pruning baseline, widely cited.</span></li>
+  <li><a href="https://openreview.net/forum?id=Qtskmby7SF">TextScythe</a> — ICLR 2026 submission.<br><span class="desc">Addresses "attention shift" — text-guided pruning fails to localize instruction-relevant regions.</span></li>
+  <li><a href="https://aclanthology.org/2026.acl-long.420/">VisPCO</a> — ACL 2026 long paper.<br><span class="desc">Gradient-based Pareto configuration optimization (not genetic, unlike yours) for visual token pruning budgets. Finds progressive multi-layer pruning beats single-stage. Methodologically closest to your Pareto-search thinking — probably your deepest read in this phase.</span></li>
+  <li><a href="https://www.alphaxiv.org/overview/2511.16449v5">Bridging the Semantic-Action Gap in Visual Token Pruning for Efficient VLA Inference</a><br><span class="desc">Near-exact philosophical match to your own OOD finding: a pruning signal that works for one capability doesn't preserve what another downstream behaviour needs. Combines semantic + action relevance rather than assuming one is universally sufficient.</span></li>
+</ul>
+
+<h2>Phase 4 — Pick ONE specialization (don't chase both)</h2>
+<p><strong>KV cache path:</strong></p>
+<ul>
+  <li><a href="https://arxiv.org/abs/2506.05345">DMS (Dynamic Memory Sparsification)</a> — trains a sparsification policy briefly, delays eviction rather than immediately discarding tokens.</li>
+  <li><a href="https://arxiv.org/abs/2506.11418">CentroidKV</a> — clusters similar KV states into centroids, memory + throughput gains.</li>
+  <li>Expected Attention — attention-score pruning's chicken-and-egg problem.</li>
+  <li>The Pitfalls of KV Cache Compression — system-prompt leakage under compression.</li>
+  <li>KV Cache Transform Coding — cross-head latent space alignment.</li>
+</ul>
+<p><strong>Quantization path:</strong></p>
+<ul>
+  <li><a href="https://arxiv.org/abs/2210.17323">GPTQ</a> → <a href="https://arxiv.org/abs/2211.10438">SmoothQuant</a> → <a href="https://arxiv.org/abs/2306.00978">AWQ</a> → <a href="https://arxiv.org/abs/2404.00456">QuaRot</a> → <a href="https://arxiv.org/pdf/2504.04823">reasoning fragility</a> → BitDecoding (already read in Phase 2)</li>
+</ul>
+
+<h2>The 10-paper core sprint, in order</h2>
+<ol>
+  <li><a href="https://arxiv.org/abs/2205.14135">FlashAttention</a></li>
+  <li><a href="https://www.usenix.org/conference/osdi22/presentation/yu">Orca</a></li>
+  <li><a href="https://dl.acm.org/doi/10.1145/3600006.3613165">PagedAttention / vLLM</a></li>
+  <li><a href="https://arxiv.org/abs/2308.16369">Sarathi-Serve</a></li>
+  <li><a href="https://arxiv.org/abs/2401.14351">ServerlessLLM</a></li>
+  <li><a href="https://arxiv.org/abs/2401.14361">MoE-Infinity</a></li>
+  <li><a href="https://arxiv.org/abs/2410.04417">SparseVLM</a></li>
+  <li><a href="https://aclanthology.org/2026.acl-long.420/">VisPCO</a></li>
+  <li>ContextPilot</li>
+  <li><a href="https://2026.hpca-conf.org/details/hpca-2026-main-conference/92/BitDecoding-Unlocking-Tensor-Cores-for-Long-Context-LLMs-with-Low-Bit-KV-Cache">BitDecoding</a></li>
+</ol>
+
+<p><strong>Five notes per paper — nothing more:</strong></p>
+<code class="block">1. What exact bottleneck is identified?
+2. Why do existing solutions fail?
+3. What mechanism is introduced?
+4. Are gains theoretical or real wall-clock gains?
+5. What assumption is most likely to break?</code>
+
+<h2>Your own project (for reference while reading)</h2>
+<ul>
+  <li><a href="https://github.com/TarunTomar122/vision-pathways">vision-pathways</a> — evolutionary block pruning for VLM vision encoders, Qwen2.5-VL + SmolVLM2.</li>
+</ul>
+
+</body>
+</html>
